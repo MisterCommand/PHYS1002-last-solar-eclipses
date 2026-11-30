@@ -10,7 +10,15 @@
 
 \shorttitle{THE END OF TOTAL SOLAR ECLIPSES ON EARTH}
 \shortauthors{Hou}
-\journalinfo{PHYS1002 AI-Assisted Research Essay --- Formatted for \textit{The Planetary Science Journal}}
+\journalinfo{PHYS1002 AI-Assisted Research Essay}
+% Page-1 header: the course line, then the code repository in place of AASTeX's "Typeset using ... style" line.
+\makeatletter
+\long\def\frontmatter@title@above{%
+  \vspace*{-\headsep}\vspace*{\headheight}
+  {\footnotesize\textsc{\@journalinfo}}\par
+  {\footnotesize Code and data: \url{https://github.com/MisterCommand/PHYS1002-last-solar-eclipses}}\par
+  \vspace*{-\baselineskip}\vspace*{0.625in}}
+\makeatother
 
 \begin{document}
 

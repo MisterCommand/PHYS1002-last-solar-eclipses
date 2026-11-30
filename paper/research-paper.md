@@ -4,6 +4,7 @@
 **Author:** Anthony Tian Rui Hou  
 **Student ID:** 20960165  
 **Affiliation:** The Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong  
+**Code and data:** <https://github.com/MisterCommand/PHYS1002-last-solar-eclipses>  
 **Target Journal and Article Type:** *The Planetary Science Journal* (*PSJ*), Regular Research Article *(prepared in accordance with AAS Journals Manuscript Preparation Guidelines; author and affiliation metadata are retained above per PHYS1002 submission rules and stripped automatically by the editorial office under PSJ Dual Anonymous Review)*  
 **Date:** 2026 November 28
 
