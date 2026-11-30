@@ -4,6 +4,7 @@
 **Author:** Anthony Tian Rui Hou  
 **Student ID:** 20960165  
 **Course:** PHYS1002 AI-Assisted Research Essay, The Hong Kong University of Science and Technology  
+**Interactive findings:** <https://mistercommand.github.io/PHYS1002-last-solar-eclipses/>  
 **Date:** 2026 November 30
 
 ---
@@ -72,9 +73,9 @@ The **final manuscript (`research-paper.tex` / `research-paper.pdf`, also mirror
 - **Tables and table notes (Tables 1–8):** **8 `deluxetable*` tables** (1,923 words).
 - **Figures and figure legends (Figures 1–6):** **6 two-column `figure*` plates** (545 caption words; 14 total display quanta combined with Tables 1–8).
 - **Main body total (Sections 1–7 inclusive of prose, equations, tables, and captions):** **9,853 words**, just under the ~10,000–12,000 projected.
-- **Back matter (Acknowledgments, Software and Data Availability, AI Disclosure):** **248 words**.
+- **Back matter (Acknowledgments, Software and Data Availability, AI Disclosure):** **266 words**.
 - **Reference list (63 verified `\bibitem` entries with full titles and DOIs in *PSJ* style):** **1,319 words**.
-- **Complete document total (including the title block and UAT keywords):** **11,762 words**, compiling to **20 `AASTeX631` (`twocolumn,tighten`) preprint pages** (`research-paper.pdf`), corresponding to ~14–15 typeset *PSJ* journal pages (matching Tyler 2021's 14-page *PSJ* benchmark).
+- **Complete document total (including the title block and UAT keywords):** **11,780 words**, compiling to **20 `AASTeX631` (`twocolumn,tighten`) preprint pages** (`research-paper.pdf`), corresponding to ~14–15 typeset *PSJ* journal pages (matching Tyler 2021's 14-page *PSJ* benchmark).
 
 *(The 28 November figures—7,737 words of prose and 12,938 in total—were made with a different tokenizer, before the 29 November revisions; that tokenizer was not recorded, so the recount uses one stated rule that can be rerun.)*
 

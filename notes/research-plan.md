@@ -533,6 +533,7 @@ Use the four required headings (A–D). Keep these records as you go; they are h
 | R32 | 30 Nov | Make the documents consistent on AI use | Author's direction: Claude Code was the only AI tool | Restored the PSJ conventions/AI-disclosure point in the note; the paper's AI disclosure now names Claude Code only; the plan's R4, R20–R22, R23 and file-list wording now match |
 | R33 | 30 Nov | Gaps in the note found by asking the author | Four questions: writing prompts, who wrote the R23 review, ownership of D1–D8, the author's own checks | Added the writing-and-revision prompts (9–12) and the D1–D8 answer prompt, verbatim from the session log; R23 credited to a separate Claude Code session; a line on the author's own checks (reading key papers, inspecting figures and results). D1–D8 confirmed as the author's |
 | R34 | 30 Nov | A second AI tool to disclose | Author's statement: Codex (OpenAI, GPT-6.2 Sol at the Extra High thinking level) was used to verify and scrutinize the AI-generated content | The note's Section C.1 now lists two tools, Claude Code for the research and writing and Codex for verification, replacing 'the only AI tool' (R32) |
+| R35 | 30 Nov | Point readers to the interactive page and the code | Author's direction | The paper's Software and Data Availability section and the note's title block now link https://mistercommand.github.io/PHYS1002-last-solar-eclipses/ (the archive's index.html); the page's navigation bar and footer link the GitHub repository. Back matter recounted: 266 words, 11,780 in total |
 
 ---
 
