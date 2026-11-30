@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  Featured image for the README, in the style of interactive-findings.html (dark theme).
+  Render to assets/featured.png (1280 x 640 at 2x):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --window-size=1280,640 --force-device-scale-factor=2 --virtual-time-budget=8000 \
+      --screenshot=assets/featured.png "file://$PWD/assets/featured.html"
+  The fonts (Newsreader, IBM Plex Sans) load from Google Fonts, as on the interactive page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The End of Total Solar Eclipses on Earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#0f1012; --ink:#eceef1; --ink2:#a7aeb9; --rule:#2c2f35; --t1:#5d9eec; --t2:#f0844f; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:1280px; height:640px; overflow:hidden; background:var(--bg); color:var(--ink);
+               font:16.5px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+  .frame { position:relative; width:1280px; height:640px; padding:64px 0 56px 72px; }
+  .text { width:620px; height:100%; display:flex; flex-direction:column; }
+  .kicker { font-size:14px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; color:var(--ink2); }
+  h1 { font-family:Newsreader, Georgia, serif; font-weight:600; font-size:76px; line-height:1.0;
+       letter-spacing:-.02em; margin-top:18px; text-wrap:balance; }
+  .figs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:28px; margin-top:auto; }
+  .fg span { display:block; font-size:14px; color:var(--ink2); }
+  .fg b { display:block; font:600 54px/1 Newsreader, Georgia, serif; letter-spacing:-.02em; white-space:nowrap; margin:6px 0 4px; }
+  .fg b small { font:500 15px "IBM Plex Sans", sans-serif; color:var(--ink2); margin-left:6px; letter-spacing:0; }
+  .key { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:7px; vertical-align:-1px; background:var(--t1); }
+  .key.t2 { background:var(--t2); }
+  .foot { margin-top:26px; padding-top:14px; border-top:1px solid var(--rule); font-size:14px; color:var(--ink2); }
+  .sky { position:absolute; top:48px; right:56px; width:500px; height:544px; background:#08090c; border-radius:14px; overflow:hidden; }
+  .sky svg { display:block; width:100%; height:100%; }
+  .cap { position:absolute; left:20px; bottom:16px; font-size:13px; color:#dde1e7; }
+  .cap b { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="text">
+    <div class="kicker">PHYS1002 research essay</div>
+    <h1>The End of Total Solar Eclipses on Earth</h1>
+    <div class="figs">
+      <div class="fg"><span><i class="key"></i>Totality starts to flicker out (T1)</span><b>840<small>Myr</small></b><span>5–95%: 730–1,101 million years</span></div>
+      <div class="fg"><span><i class="key t2"></i>The last total eclipses (T2)</span><b>1,664<small>Myr</small></b><span>5–95%: 1,477–2,083 million years</span></div>
+    </div>
+    <div class="foot">mistercommand.github.io/PHYS1002-last-solar-eclipses</div>
+  </div>
+  <div class="sky">
+    <svg id="disc" viewBox="0 0 500 544" aria-hidden="true"></svg>
+    <div class="cap">Today: Moon <b>34.0′</b>, Sun <b>31.4′</b>, the Moon only just covers the Sun</div>
+  </div>
+</div>
+<script>
+  // Same star field and corona colours as the interactive page's flat eclipse view.
+  const W = 500, H = 544, cx = W / 2, cy = H / 2 - 14, rm = 118;   // Moon 34.0' against the Sun 31.4' (today)
+  const rs = rm * 31.4 / 34.0;
+  const stars = Array.from({length: 70}, (_, i) => { let s = (i + 1) * 48271 % 2147483647;
+    const r = () => (s = s * 16807 % 2147483647) / 2147483647; return [r(), r(), r()]; });
+  let g = `<defs>
+    <radialGradient id="gc"><stop offset=".5" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".66" stop-color="#eef0ff" stop-opacity=".35"/><stop offset="1" stop-color="#dfe6ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="st"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#e6ebff" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>`;
+  g += stars.filter(([x, y]) => y < .9)        // keep the caption clear
+            .map(([x, y, r]) => `<circle cx="${(x * W).toFixed(1)}" cy="${(y * H).toFixed(1)}" r="${(.5 + r).toFixed(2)}" fill="#fff" opacity="${(.25 + .55 * r).toFixed(2)}"/>`).join("");
+  // coronal streamers: soft petals at fixed angles, longer along the solar equator
+  const petals = [[8, 2.55, .34], [188, 2.4, .3], [52, 1.75, .22], [128, 1.65, .2], [232, 1.8, .22], [306, 1.7, .2],
+                  [-22, 2.0, .18], [160, 2.1, .18], [92, 1.45, .16], [272, 1.5, .16]];
+  const petal = (a, len, op, width, blur) => {
+    const d = rs * len * .5, x = cx + d * Math.cos(a * Math.PI / 180), y = cy + d * Math.sin(a * Math.PI / 180);
+    return `<ellipse cx="${x}" cy="${y}" rx="${rs * len * .62}" ry="${rs * width}" fill="url(#st)" opacity="${op}" filter="url(#${blur})" transform="rotate(${a} ${x} ${y})"/>`;
+  };
+  g += petals.map(([a, len, op]) => petal(a, len, Math.min(1, op * 3.4), .2, "softer")).join("");   // broad petals
+  g += petals.map(([a, len, op]) => petal(a + 4, len * 1.08, Math.min(1, op * 2.4), .06, "soft")).join("");   // fine rays
+  g += `<circle cx="${cx}" cy="${cy}" r="${rs * 2.05}" fill="url(#gc)" filter="url(#soft)"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${rs * 1.12}" fill="#fffaf0" opacity=".55" filter="url(#soft)"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${rm}" fill="#050506"/>`;
+  document.getElementById("disc").innerHTML = g;
+</script>
+</body>
+</html>
