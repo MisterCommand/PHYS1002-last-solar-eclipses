@@ -1,0 +1,720 @@
+% Prepared using AASTeX v6.3.1 for The Planetary Science Journal (PSJ).
+% Add the 'linenumbers' option to \documentclass for AAS peer-review submission,
+% or 'anonymous' for Dual Anonymous Review (DAR) copy generation.
+\documentclass[twocolumn,tighten]{aastex631}
+
+\usepackage{amsmath}
+\usepackage{bm}
+\graphicspath{{../}}  % figures are in ../results/
+\hyphenation{Espenak}  % keeps this citation link on one page
+
+\shorttitle{THE END OF TOTAL SOLAR ECLIPSES ON EARTH}
+\shortauthors{Hou}
+\journalinfo{PHYS1002 AI-Assisted Research Essay --- Formatted for \textit{The Planetary Science Journal}}
+
+\begin{document}
+
+\title{The End of Total Solar Eclipses on Earth: Constraints from Earth--Moon Tidal Evolution, Solar Growth, and Orbital Chaos}
+
+\author{Anthony Tian Rui Hou}
+\affiliation{The Hong Kong University of Science and Technology, Clear Water Bay, Kowloon, Hong Kong \\
+Student ID: 20960165}
+
+\begin{abstract}
+Total solar eclipses occur on Earth today because, at Earth's present orbital eccentricity, the Moon's maximum apparent diameter at an aphelion conjunction exceeds the Sun's minimum apparent diameter by $8.18\%$ for a sub-lunar observer. Lunar tidal recession and main-sequence solar expansion steadily erode this margin, while chaotic variations in Earth's orbital eccentricity modulate when totality can occur. Existing estimates of when total eclipses end span a factor of five ($246$--$1{,}210\text{ Myr}$). Here, a seven-stage model integrates umbral geometry, two stellar-evolution codes, Rice-distribution statistics of Earth’s chaotic eccentricity, and three-body integrations of lunar perigee stretching and tidal eccentricity evolution. This framework is coupled with deep-time recession histories constrained by supercontinent ocean-tide simulations, ocean-resonance theory, and Precambrian cyclostratigraphy. Defining $T_1$ and $T_2$ as epochs when totality is geometrically possible $99\%$ and $1\%$ of the time, totality becomes intermittent at $T_1 = 840^{+238}_{-73}\text{ Myr}$ ($5\%$--$95\%$: $730$--$1{,}101\text{ Myr}$) and geometric feasibility falls to $1\%$ at $T_2 = 1{,}664^{+378}_{-128}\text{ Myr}$ ($5\%$--$95\%$: $1{,}477$--$2{,}083\text{ Myr}$). Future ocean-tide dissipation dominates the uncertainty, exceeding solar-model and lunar-eccentricity uncertainties by more than threefold. Even without further recession, solar growth lowers geometric feasibility to $1\%$ within $2.60$--$3.02\text{ Gyr}$; early ocean loss ($1.1$--$1.5\text{ Gyr}$) delays $T_2$ by up to ${\sim}250\text{ Myr}$ while leaving $T_1$ unchanged.
+\end{abstract}
+
+\keywords{Solar eclipses (1489); Total eclipses (1704); Earth-moon system (436); Ocean tides (1152); Tidal interaction (1699); Orbital evolution (1178); Solar evolution (1492)}
+
+\section{Introduction} \label{sec:intro}
+
+Among the natural satellites of the Solar System, Earth's Moon occupies a singular geometric regime: its physical radius is roughly $1/400$ that of the Sun, while its orbital distance from Earth is roughly $1/400$ of an astronomical unit \citep{gonzalez1999}. Because both Earth's heliocentric orbit and the Moon's geocentric orbit are eccentric, the Moon's apparent angular diameter currently spans $29\farcm4$--$34\farcm1$ for a surface observer, straddling the Sun's apparent angular diameter of $31\farcm5$--$32\farcm5$ \citep{meeus2003, espenak2006}. The Five Millennium Canon records total eclipses ($41.4\%$), annular eclipses ($51.1\%$), and hybrid annular-total eclipses ($7.5\%$) among $7{,}604$ central solar eclipses from $-1999$ to $+3000\text{ CE}$ \citep{espenak2006}.
+
+This configuration is transient. Lunar laser ranging (LLR) over nearly five decades shows that tidal angular-momentum transfer from Earth's rotation to the lunar orbit drives the Moon's semimajor axis outward at $38.30 \pm 0.08\text{ mm yr}^{-1}$ \citep{dickey1994, williams2016}, steadily diminishing the Moon's apparent size. Concurrently, core hydrogen fusion on the main sequence gradually expands the solar photosphere by ${\sim}3.9\%$ over the next gigayear \citep{gough1981, sackmann1993, bahcall2001, schroder2008}, increasing the angular size of the disk that the Moon must occult. Because Earth's orbital eccentricity oscillates quasi-periodically on $10^5\text{ yr}$ Milankovitch timescales and diffuses chaotically on $10^8$--$10^9\text{ yr}$ timescales \citep{berger1991, laskar2008, laskar2011}, totality will not terminate at a single sharp boundary. Instead, total solar eclipses will first fail during intervals when Earth's orbit is nearly circular---initiating an intermittent ``flickering'' regime at an onset epoch $T_1$---before the fraction of time for which totality is geometrically possible falls to $1\%$ at $T_2$.
+
+Despite widespread scientific and public interest in when Earth will witness its last total solar eclipse, literature searches across NASA ADS, Crossref, and scholarly databases reveal no peer-reviewed research article that derives $T_1$ or $T_2$ from modern tidal, stellar, and dynamical constraints. Existing quantitative estimates appear instead in computational astronomy monographs, non-refereed society magazines, outreach Q\&As, blogs, and preprints, and they disagree by a factor of five without quoting uncertainties:
+\begin{enumerate}
+    \item \citet{gonzalez1999}, in \textit{Astronomy \& Geophysics} (the Royal Astronomical Society's non-refereed house magazine), combined a constant recession rate of $3.82\text{ cm yr}^{-1}$, linear solar diameter growth of $6\text{ cm yr}^{-1}$, a stated maximum lunar diameter of $35\arcmin11\arcsec$, and a secular decrease in lunar eccentricity of $-1.6 \times 10^{-8}\text{ cy}^{-1}$ extrapolated from short-term ephemeris polynomials \citep{simon1994} to conclude that uninterrupted totality persists for up to ${\sim}300\text{ Myr}$ and uninterrupted ``perfect'' eclipses (lunar diameter exceeding solar diameter by at least $30\arcsec$) last ${\sim}250\text{ Myr}$.
+    \item \citet[Chapter 20]{meeus2002}, in the closest existing technical calculation, assumed a constant recession rate of $3.8\text{ cm yr}^{-1}$ and a static Sun while accounting for orbital perturbations, finding that totality becomes intermittent around $620\text{ Myr}$ and ceases altogether around $1{,}210\text{ Myr}$ \citep[as summarized by][]{fienberg2006, benningfield2024}.
+    \item \citet{fienberg2006} divided the angular margin between a $33\farcm5$ perigee Moon and a $31\farcm5$ aphelion Sun as viewed from Earth's center by $3.8\text{ cm yr}^{-1}$ to obtain ``more than $600$ million years.''
+    \item \citet{holmes_undated} critiqued Meeus's omission of solar expansion and constant recession rate on a technical web page, adopting an unreferenced future recession rate of $1.3\text{ cm yr}^{-1}$, linear solar growth of $10\%$ per $1.1\text{ Gyr}$, and a lunar eccentricity rate of $+0.0143\text{ Gyr}^{-1}$ to obtain ${\sim}650\text{ Myr}$ for intermittent totality and ${\sim}1{,}170\text{ Myr}$ for final extinction (versus $3{,}537\text{ Myr}$ before adding solar growth).
+    \item \citet{odenwald2024} fitted quadratic and linear polynomials in time to perigee Moon and aphelion Sun angular diameters in a blog post, revising an earlier $700\text{ Myr}$ figure downward to $246\text{ Myr}$.
+    \item \citet{popinchalk2024}, in an arXiv April Fools manuscript, evolved mean lunar perigee linearly at $3.8\text{ cm yr}^{-1}$ against Earth at $1\text{ au}$ with a static Sun to obtain ${\sim}380\text{ Myr}$.
+\end{enumerate}
+
+Two major advances over the past decade motivate a rigorous re-examination of this problem. First, paleogeographic ocean-tide modelling \citep{green2017, green2018, davies2020, daher2021}, analytical ocean-resonance theory \citep{tyler2021, farhat2022}, and Precambrian cyclostratigraphy \citep{meyers2018, lantink2022, wu2024, zhou2024} have established that today's $38.30\text{ mm yr}^{-1}$ recession rate reflects near-resonance of the modern Atlantic basin and exceeds the multi-gigayear average by a factor of ${\sim}1.5$--$4$. Extrapolating present-day tidal dissipation backward brings the Moon to Earth ${\sim}1.5\text{ Gyr}$ ago, violating its ${\sim}4.5\text{ Gyr}$ radiometric age \citep{macdonald1964, farhat2022}. Second, dynamical ensembles over $5\text{ Gyr}$ demonstrate that chaotic secular resonances render deterministic terrestrial orbital solutions invalid beyond ${\sim}50$--$60\text{ Myr}$ \citep{laskar2011, hoang2021}, requiring Earth's future aphelion distance to be treated statistically via chaotic-diffusion probability distributions \citep{laskar2008}. Neglecting solar growth biases eclipse lifetimes upward, whereas extrapolating today's anomalously rapid recession biases them downward; no existing work treats both effects alongside chaotic terrestrial eccentricity and tidal lunar-eccentricity evolution with quantified uncertainties.
+
+This study addresses the following question: \textit{When does the fraction of time that permits totality on Earth fall to $99\%$ ($T_1$) and $1\%$ ($T_2$), and which physical uncertainty dominates the spread in those dates?} Three hypotheses were formulated prior to executing the combined physical runs:
+\begin{enumerate}
+    \item \textbf{Hypothesis H1 (Dominance of tidal recession):} Uncertainty in the Moon's future tidal recession history contributes more to the spread in both $T_1$ and $T_2$ than any other uncertain physical input (specifically stellar-evolution model selection or the tidal trend in lunar eccentricity), refuted if another input produces at least $50\%$ of the recession swing in a one-at-a-time sensitivity analysis.
+    \item \textbf{Hypothesis H2 (Solar-driven upper bound):} Even in the limiting case of zero further lunar recession, main-sequence solar expansion alone brings geometric feasibility down to $1\%$ within ${\sim}3\text{ Gyr}$ (refuted if the zero-recession limit exceeds $3.5\text{ Gyr}$ for any realistic solar track).
+    \item \textbf{Hypothesis H3 (Conditional sensitivity to ocean loss):} Complete loss of Earth's oceans to a runaway or moist greenhouse \citep{leconte2013, wolf2015}, which collapses tidal dissipation to the solid-Earth body tide (${\sim}5\%$ of modern dissipation; \citealt{ray2001, williams2016}), delays $T_2$ substantially ($\ge 50\text{ Myr}$) only if ocean loss occurs within ${\sim}1.25$--$1.75\text{ Gyr}$ in the central tidal scenario, leaves $T_1$ unchanged ($< 50\text{ Myr}$), and never exceeds the H2 bound.
+\end{enumerate}
+
+Relative to the closest prior study \citep{meeus2002}, this work contributes (1) an exact diagnostic reproduction and assumption-by-assumption reconciliation of all published estimates, (2) a self-consistent synthesis of deep-time tidal scenarios, independent solar evolution tracks, three-body lunar perigee perturbations, and chaotic terrestrial eccentricity statistics, and (3) probabilistic constraints on $T_1$ and $T_2$ together with a quantitative variance decomposition and habitability sensitivity analysis. Section~\ref{sec:background} reviews the physical inputs; Section~\ref{sec:methods} formulates the hierarchical models M0--M6 and H3; Section~\ref{sec:validation} presents validation checks and reproduces prior estimates; Section~\ref{sec:results} reports the deterministic and Monte Carlo results; Section~\ref{sec:discussion} evaluates dynamical caveats and implications; and Section~\ref{sec:conclusions} summarizes the conclusions.
+
+\section{Physical Background} \label{sec:background}
+
+\subsection{Eclipse Geometry and Limb Profile} \label{sec:bg_geom}
+
+A total solar eclipse is geometrically possible at a given epoch if, in the most favorable syzygy configuration, the topocentric angular semi-diameter of the Moon's umbral silhouette equals or exceeds the angular semi-diameter of the solar photosphere. Maximum lunar apparent size and minimum solar apparent size require (i) Earth at aphelion, $r_\odot = a_\oplus(1 + e_\oplus)$, (ii) the Moon at perigee in conjunction with the Sun near a lunar node, and (iii) an observer situated at the sub-lunar point on Earth's surface (Moon at the zenith), reducing the observer--Moon distance by one equatorial Earth radius $R_\oplus = 6{,}378.137\text{ km}$ relative to a geocentric observer. This topocentric offset increases today's best-case angular margin from $6.24\%$ (geocentric) to $8.18\%$ (sub-lunar), shifting extinction dates by nearly $200\text{ Myr}$.
+
+Two subtle geometric effects enter present-day calibration \citep{meeus2003}. First, sunlight filtering through deep valleys along the rugged lunar limb (Baily's beads) prevents complete obscuration of the photosphere at the Moon's mean radius $k_{\text{mean}} = R_{M,\text{mean}}/R_\oplus = 0.272508$; standard umbral eclipse predictions adopt a smaller effective umbral radius ratio $k = 0.272274$ \citep[cf.\ $k = 0.2722810$ in \citealt{espenak2006}]{meeus2003}. Second, the Moon's absolute closest perigees (${\sim}356{,}371\text{ km}$ over $1500$--$2500\text{ CE}$) cannot coincide with Earth's aphelion because solar gravitational perturbations stretch the lunar orbit more strongly at perihelion than at aphelion \citep{meeus2003}. During the record aphelion total eclipse of 2186 July 16 (duration $7^{\text{m}}29^{\text{s}}$, within $3\text{ s}$ of the theoretical $7^{\text{m}}32^{\text{s}}$ maximum), the geocentric lunar distance is $q_0 = 357{,}345\text{ km}$ \citep{meeus2003}. For the Sun, IAU 2015 Resolution B3 defines a nominal photospheric radius $R_{\odot,0} = 695{,}700\text{ km}$ \citep{prsa2016}, grounded in radiative-transfer limb calibrations ($695{,}660\text{ km}$; \citealt{haberreiter2008}). Competing modern determinations span $695{,}500\text{ km}$ from helioseismic acoustic radii \citep{takata2024, rozelot2026} to $695{,}997\text{ km}$ ($959\farcs63$ at $1\text{ au}$, used in \citealt{espenak2006}) and $696{,}342 \pm 65\text{ km}$ from space-based Mercury transits \citep{emilio2012}.
+
+\subsection{Lunar Recession, Deep-Time Proxies, and Ocean-Resonance Models} \label{sec:bg_recession}
+
+Tidal bulges raised on Earth by the Moon are carried ahead of the Earth--Moon line by Earth's faster rotation ($\Omega_\oplus > n$), exerting a secular torque that decelerates Earth's spin and expands the lunar semimajor axis $a$ \citep{darwin1880, macdonald1964}. Under the JPL DE430/LLR tidal model \citep[Table~11, solution~D]{williams2016}, terrestrial tides drive $(da/dt)_\oplus = +38.71\text{ mm yr}^{-1}$ while radial and librational tides within the Moon extract $-0.41\text{ mm yr}^{-1}$, yielding a net recession rate $\dot{a}_0 = 38.30 \pm 0.08\text{ mm yr}^{-1}$ ($\dot{n} = -25.97 \pm 0.05\text{ arcsec cy}^{-2}$). Tides extract $3.78\text{ TW}$ from Earth's rotation and deposit $0.14\text{ TW}$ into orbital energy; of the $3.64\text{ TW}$ dissipated, ${\sim}95\%$ occurs in the oceans via bottom friction on shallow shelves and internal-tide conversion over abyssal topography, and ${\sim}5\%$ ($5.2\%$ of $\operatorname{Im} k_2$ for $\text{M}_2$) occurs anelastically within the solid Earth \citep{ray2001, williams2016}. Recent analyses of length-of-day residuals further indicate that post-1900 ocean warming (enhanced stratification) and ice-sheet melt have contributed an anthropogenic increment of $+0.96\text{ mm yr}^{-1}$ (${\sim}1\text{ mm yr}^{-1}$) to modern tidal recession \citep{kiani2025}, while eustatic sea-level fluctuations contributed ${\sim}0.84\text{ mm yr}^{-1}$ over the past gigayear \citep{kiani2026}.
+
+Because tidal torque scales as $a^{-6}$ and orbital energy scales as $a^{-1}$, constant-phase-lag (constant-$Q$) tidal theory gives $da/dt \propto a^{-11/2}$, so $a^{13/2}$ evolves linearly in time for fixed tidal dissipation efficiency \citep[\citealt{macdonald1964};][Section~4.9, Eq.~4.160]{murray1999}. Integrating backward from $a_0 = 384{,}400\text{ km}$ at today's efficiency collapses the Moon to $a = 0$ at $t_{\text{coll}} = a_0 / (6.5\,\dot{a}_0) = 1.544\text{ Gyr}$ ago. Stratigraphic archives directly refute such rapid long-term recession. Cyclostratigraphic inversions of Milankovitch cycles place the Moon at $321{,}800$--$341{,}370\text{ km}$ between $1.2$ and $2.5\text{ Ga}$ \citep{meyers2018, lantink2022, zhou2024, fan2026}, and Archean tidal rhythmites in the $3.22\text{ Ga}$ Moodies Group put it near $0.70\,a_0 \approx 269{,}000\text{ km}$ \citep{eulenfeld2023}; Table~\ref{tab:rock} lists each constraint with its uncertainty. Phanerozoic cyclostratigraphy across the past $650\text{ Myr}$ reveals a pronounced dissipation peak around $200$--$400\text{ Ma}$ \citep[cf.\ \citealt{williams2000}]{wu2024}.
+
+Ocean-tide models explain this history through basin-scale normal-mode resonances \citep{webb1982, bills1999}. Explicit paleotidal simulations show that global tidal dissipation remained well below modern levels across most of the past $252\text{ Myr}$ \citep{green2017} and across $4.5\text{ Gyr}$ Monte Carlo reconstructions \citep{daher2021}. Looking forward, two distinct modelling paradigms exist:
+\begin{enumerate}
+    \item \textit{Tectonic supercontinent simulations:} \citet{davies2020} simulated global $\text{M}_2$ ocean dissipation at $20\text{ Myr}$ intervals over the next $200$--$250\text{ Myr}$ across four candidate supercontinent assembly pathways---Pangaea Ultima, Novopangaea, Aurica, and Amasia---holding the lunar orbit fixed. Normalized to their degenerate present-day control ($2.2\text{ TW}$), dissipation fluctuates between $0.15$ and $2.15$ as basins cross half-wavelength resonance, but time-averaged dissipation falls below unity in every scenario ($0.50$--$0.93$).
+    \item \textit{Spin-controlled resonance theory:} Parameterizing continentality through effective ocean depth $h = 2.3\text{ km}$ and dissipation timescale $\tilde{T} = 40$, \citet{tyler2021} demonstrated that Earth's despinning governs the nondimensional Lamb wave speed $\tilde{c}_e$, driving the system through a major subharmonic resonance ${\sim}400\text{ Myr}$ ago and into a prolonged post-resonant decline over the next ${\sim}2$--$3\text{ Gyr}$ (receding at only ${\sim}0.8$--$0.9\text{ cm yr}^{-1}$ before encountering the primary resonance near $4\text{ Gyr}$; see also \citealt{farhat2022}).
+\end{enumerate}
+
+\subsection{Main-Sequence Solar Evolution} \label{sec:bg_sun}
+
+Core hydrogen burning raises the mean molecular weight $\mu$ in the solar core, which contracts and heats to stay in hydrostatic equilibrium; the rising nuclear energy generation brightens the Sun by ${\sim}9\%$--$10\%$ per gigayear and expands its envelope \citep{gough1981, sackmann1993}. In the helioseismologically calibrated standard solar model BP2000 \citep{bahcall2001}, $R_\odot(t)/R_{\odot,0}$ rises from $0.869$ at the zero-age main sequence to $1.0387$ at $+1\text{ Gyr}$, $1.0836$ at $+2\text{ Gyr}$, and $1.166$ at the end of the model's table (solar age $8.0\text{ Gyr}$, $+3.43\text{ Gyr}$). Independent calculations by \citet{schroder2008} agree to within $0.6\%$ in radius (Table~\ref{tab:validation}), and stellar tracks from the MESA Isochrones and Stellar Tracks project (MIST v1.2; \citealt{paxton2011, choi2016, dotter2016}) provide a second, modern code comparison (Sections~\ref{sec:m2} and~\ref{sec:val_rock}).
+
+\subsection{Planetary Chaos and Lunar Orbital Shape} \label{sec:bg_chaos}
+
+Earth's orbital eccentricity is $e_{\oplus,0} = 0.0167$ today and will drop to $0.0023$ near $29{,}500\text{ CE}$ \citep{meeus2003}. Over recent Myr timescales, planetary secular perturbations drive $e_\oplus$ between ${\sim}0.0034$ and ${\sim}0.058$ \citep{berger1991}, and up to $0.0679$ over $\pm 250\text{ Myr}$ in numerical integrations \citep{laskar2004, laskar2011}. Because Lyapunov times of the inner Solar System are ${\sim}5\text{ Myr}$, deterministic orbital ephemerides diverge exponentially beyond ${\sim}50$--$60\text{ Myr}$ \citep{laskar2011, hoang2021}. However, from an ensemble of $1{,}001$ secular integrations spanning $5\text{ Gyr}$, \citet{laskar2008} showed that the probability density function (PDF) of $e_\oplus$ in $250\text{ Myr}$ windows is accurately described by a two-parameter Rice distribution whose variance grows slowly and linearly via chaotic diffusion.
+
+Concurrently, the Moon's own mean orbital eccentricity ($e_{M,0} = 0.0549$) evolves tidally: terrestrial tides---dominated today by the $\text{N}_2$ ocean constituent---pump $e_M$ at $+20.74 \times 10^{-12}\text{ yr}^{-1}$, whereas solid-body tides raised within the Moon damp $e_M$ at $-5.72 \times 10^{-12}\text{ yr}^{-1}$, yielding a net LLR-measured rate $\dot{e}_{M,0} = (+15.02 \pm 1.0) \times 10^{-12}\text{ yr}^{-1}$ \citep[Table~11, solution~D; cf.\ \citealt{goldreich1963, touma1994, murray1999}]{williams2016}. During eras of weak ocean dissipation, lunar damping can outweigh terrestrial pumping, rendering $\dot{e}_M < 0$ \citep{williams2016, daher2021}.
+
+\begin{deluxetable*}{llllp{3.9cm}}
+\tabletypesize{\scriptsize}
+\tablewidth{0pt}
+\tablecaption{Physical Constants, Astronomical Calibrations, and Dynamical/Geological Inputs \label{tab:inputs}}
+\tablehead{
+\colhead{Quantity} & \colhead{Symbol} & \colhead{Adopted Value} & \colhead{Uncertainty / Tested Range} & \colhead{Source}
+}
+\startdata
+Astronomical unit & $\text{au}$ & $149{,}597{,}870.7\text{ km}$ & Exact by definition & IAU 2012 Res.\ B2 \\
+Earth equatorial radius & $R_\oplus$ & $6{,}378.137\text{ km}$ & WGS84 standard & WGS84; \citet{williams2016} \\
+Nominal solar radius & $R_{\odot,0}$ & $695{,}700\text{ km}$ & $695{,}508$--$696{,}342\text{ km}$ & \citet{prsa2016}; \citet{brown1998}; \citet{emilio2012}; \citet{takata2024}; \citet{rozelot2026} \\
+Lunar umbral radius ratio & $k$ & $0.272274$ & $0.272281$ (NASA Canon) & \citet{meeus2003, espenak2006} \\
+Lunar mean radius ratio & $k_{\text{mean}}$ & $0.272508$ & IAU 1982 standard & \citet{meeus2003} \\
+Mean Earth--Moon distance & $a_0$ & $384{,}400\text{ km}$ & Scale reference ($384{,}399\text{ km}$) & \citet{williams2016} \\
+Closest Moon at aphelion & $q_0$ & $357{,}345\text{ km}$ & $\pm 50\text{ km}$; $e_\oplus$-shift tested & \citet[2186 Jul 16]{meeus2003} \\
+Present recession rate & $\dot{a}_0$ & $38.30\text{ mm yr}^{-1}$ & $\pm 0.08$ (LLR); $\pm 1.0\text{ mm yr}^{-1}$ (clim.) & \citet{williams2016, kiani2025} \\
+Lunar mean eccentricity & $e_{M,0}$ & $0.0549$ & $0.0546$ in 3-body calibration & \citet[Table~2]{williams2016} \\
+Terrestrial tidal $\dot{e}_M$ & $\dot{e}_{M,\oplus,0}$ & $+20.74 \times 10^{-12}\text{ yr}^{-1}$ & $K \in [2.375, 3.792]$ & \citet{williams2016, goldreich1963} \\
+Lunar-body tidal $\dot{e}_M$ & $\dot{e}_{M,\text{Moon},0}$ & $-5.72 \times 10^{-12}\text{ yr}^{-1}$ & $100\%$ of modern ($0\%$ in E2+) & \citet[Table~11]{williams2016} \\
+Perigee shape coefficients & $\beta, \gamma, \delta$ & $1.19, -0.041, 0.45$ & $\delta \in [0.35, 0.55]$ & $11$ three-body runs (this work) \\
+Present solar age & $t_{\odot,0}$ & $4.57\text{ Gyr}$ & $4.567\text{ Gyr}$ (CAIs) & \citet{bahcall2001, connelly2012} \\
+Solar radius evolution & $\mathcal{R}_\odot(t)$ & Tabulated ($0$--$8\text{ Gyr}$) & BP2000 vs.\ MIST v1.2 ($\times 3$) & \citet{bahcall2001, choi2016} \\
+Earth $e_\oplus$ today / ref. & $e_{\oplus,0}, e_{\oplus,\text{ref}}$ & $0.0167, 0.058$ & $0.0679$ ($250\text{ Myr}$ max) & \citet{berger1991, laskar2004, laskar2011} \\
+Earth Rice PDF params & $m(t), \sigma^2(t)$ & $0.01951 + 1.3\times 10^{-4}t$; & $3.181\times 10^{-4} + 3.323\times 10^{-6}t$ ($t$ in Gyr) & \citet[Table~6, $N=3$]{laskar2008} \\
+Solid-Earth dissipation & $f_{\text{solid}}$ & $0.05$ & $5.2\%$ for $\text{M}_2$ $\operatorname{Im} k_2$ & \citet{ray2001, williams2016} \\
+Ocean-loss timing window & $t_{\text{ocean}}$ & $1.1$--$2.2\text{ Gyr}$ & $+10\%$ to $+21\%$ solar flux & \citet{leconte2013, wolf2015} \\
+\enddata
+\end{deluxetable*}
+
+\section{Methods} \label{sec:methods}
+
+To isolate how each physical mechanism alters eclipse lifetimes and to prevent compensating errors from masking defects, the analysis is structured as a sequence of nested models (M0 through M6, plus sensitivity model H3). Every constant and literature input is cataloged with its primary source in Table~\ref{tab:inputs}.
+
+\subsection{Present-Day Umbral Geometry (Model M0)} \label{sec:m0}
+
+Let $t$ denote time in gigayears from the present. For a sub-lunar observer ($\eta = 1$; geocentric observer $\eta = 0$) when the Moon is at its closest aphelion-compatible geocentric distance $q(t)$ and Earth is at aphelion $r_\odot = \text{au}(1 + e_\oplus)$, the apparent angular semi-diameters of the lunar umbral silhouette and solar disk are modeled as
+\begin{equation}
+\theta_M(t) = \arctan\!\left(\frac{k R_\oplus}{q(t) - \eta R_\oplus}\right) - \frac{\Delta\theta_{\text{req}}}{2}, \label{eq:moon_angle}
+\end{equation}
+\begin{equation}
+\theta_\odot(t, e_\oplus) = \arctan\!\left(\frac{R_{\odot,0}\,\mathcal{R}_\odot(t)}{\text{au}(1 + e_\oplus)}\right), \label{eq:sun_angle}
+\end{equation}
+where $\mathcal{R}_\odot(t) \equiv R_\odot(t)/R_{\odot,0}$ is the normalized solar radius and $\Delta\theta_{\text{req}}$ is any required angular diameter excess ($\Delta\theta_{\text{req}} = 0$ for standard totality; $\Delta\theta_{\text{req}} = 30\arcsec$ when reproducing \citealt{gonzalez1999}). Strictly, the limb of a sphere of radius $R$ at center distance $d$ subtends $\arcsin(R/d)$ rather than $\arctan(R/d)$; because $k R_\oplus / d \approx 4.95 \times 10^{-3}\text{ rad}$ and $R_\odot / r_\odot \approx 4.57 \times 10^{-3}\text{ rad}$ are small and nearly equal at eclipse threshold, $\arcsin x - \arctan x \approx x^3/2$ alters $\theta_M/\theta_\odot$ by $< 2 \times 10^{-6}$ ($< 0.05\text{ Myr}$ in $T_2$), well below numerical grid tolerances. The dimensionless totality margin is
+\begin{equation}
+\mathcal{M}(t, e_\oplus) = \frac{\theta_M(t)}{\theta_\odot(t, e_\oplus)} - 1, \label{eq:margin}
+\end{equation}
+and for fixed $e_\oplus$, totality becomes impossible at the earliest root $\mathcal{M}(t, e_\oplus) = 0$, refined via Brent's root-finding algorithm (\texttt{brentq}) to $10^{-9}\text{ Gyr}$ precision after scanning on a $1\text{ Myr}$ grid.
+
+\subsection{Reproducing and Tracing Prior Estimates (Model M1)} \label{sec:m1}
+
+Each published estimate \citep{meeus2002, gonzalez1999, fienberg2006, holmes_undated, odenwald2024, popinchalk2024} is encoded in \texttt{eclipse\_model.py} using its exact reported geometry, observer location ($\eta = 0$ or $1$), lunar radius ($k_{\text{mean}}$ or $k$), perigee growth rule (``direct'' $q(t) = q_0 + \dot{a} t$ versus ``proportional'' $q(t) = q_0\,a(t)/a_0$), solar growth law, and terrestrial eccentricity convention ($e_\oplus = 0$, $0.0167$, or $0.058$). Each setup is then transformed one assumption at a time (``waterfall'' decomposition) into our M2 baseline under the same $e_\oplus$ convention to measure the signed Myr contribution of each modelling choice.
+
+\subsection{Main-Sequence Solar Expansion (Model M2)} \label{sec:m2}
+
+Our primary solar track interpolates $\mathcal{R}_\odot(t)$ and normalized luminosity $\mathcal{L}_\odot(t) \equiv L_\odot(t)/L_{\odot,0}$ piecewise linearly across the $41$ rows ($0.0$--$8.0\text{ Gyr}$ in $0.2\text{ Gyr}$ steps) of \citet[Tables~1 and 2]{bahcall2001}, normalized to $1.0$ at $t_{\odot,0} = 4.57\text{ Gyr}$. Because Bahcall's table terminates at solar age $8.0\text{ Gyr}$ ($t_{\max} = 3.43\text{ Gyr}$), calculations are bounded cleanly within main-sequence evolution. To test sensitivity to stellar-evolution physics and solar composition, we extract the $1.00\,M_\odot$, $[\text{Fe/H}] = 0$, non-rotating MIST v1.2 track (\texttt{00100M.track.eep}; \citealt{choi2016}). Because the MIST grid track uses protosolar AGSS09-scaled abundances ($Y_{\text{init}} = 0.2703, Z_{\text{init}} = 0.01429$) rather than MIST's helioseismically calibrated solar abundances ($Y_{\text{init}} = 0.2612, Z_{\text{init}} = 0.0150$), it exhibits $R = 1.025\,R_\odot$ and $L = 1.106\,L_\odot$ at $4.57\text{ Gyr}$. We therefore evaluate MIST under three distinct evolutionary matchings---matched by age ($t_0 = 4.570\text{ Gyr}$), matched at $1.0\,R_\odot$ ($t_0 = 3.913\text{ Gyr}$), and matched at $1.0\,L_\odot$ ($t_0 = 3.424\text{ Gyr}$)---normalizing $R(t_0 + t)/R(t_0)$ in each case.
+
+\subsection{Statistical Treatment of Earth's Chaotic Eccentricity (Model M3)} \label{sec:m3}
+
+Setting $\theta_\odot(t, e_{\text{crit}}) = \theta_M(t)$ in equation~(\ref{eq:sun_angle}) yields the critical terrestrial eccentricity required for totality at epoch $t$:
+\begin{equation}
+e_{\text{crit}}(t) = \frac{R_{\odot,0}\,\mathcal{R}_\odot(t)}{\text{au}\,\tan\theta_M(t)} - 1. \label{eq:ecrit}
+\end{equation}
+Whenever $e_\oplus > e_{\text{crit}}(t)$, an aphelion conjunction at extreme lunar perigee produces a total eclipse; if $e_{\text{crit}}(t) \le 0$, totality is possible at every phase of Earth's eccentricity cycle. Adopting \citet[equation~(2) and Table~6, row $N=3$]{laskar2008}'s Rice PDF for Earth's eccentricity,
+\begin{equation}
+f_{\sigma,m}(e_\oplus; t) = \frac{e_\oplus}{\sigma(t)^2} \exp\!\left(-\frac{e_\oplus^2 + m(t)^2}{2\sigma(t)^2}\right) I_0\!\left(\frac{e_\oplus m(t)}{\sigma(t)^2}\right), \label{eq:rice_pdf}
+\end{equation}
+where $I_0$ is the modified Bessel function of the first kind and
+\begin{equation}
+\begin{aligned}
+m(t) &= 0.01951 + 0.00013\,t, \\
+\sigma^2(t) &= 3.181 \times 10^{-4} + 3.323 \times 10^{-6}\,t
+\end{aligned} \label{eq:rice_params}
+\end{equation}
+($t$ in Gyr), the fraction of time during secular orbital cycles around epoch $t$ in which totality is geometrically possible is the Rice survival function:
+\begin{equation}
+P_{\text{tot}}(t) = \begin{cases}
+1, & e_{\text{crit}}(t) \le 0, \\[4pt]
+\displaystyle\int_{e_{\text{crit}}(t)}^{\infty} f_{\sigma,m}(e; t)\,de, & e_{\text{crit}}(t) > 0.
+\end{cases} \label{eq:ptot}
+\end{equation}
+
+Because chaotic diffusion in Earth's eccentricity variance is very weak ($\sigma^2$ grows by only ${\sim}1\%$ per Gyr), the width of $f_{\sigma,m}$ reflects primarily quasi-periodic Milankovitch cycling ($95$--$405\text{ kyr}$) within individual trajectories rather than divergence across trajectories. However, \citet[Fig.~13]{laskar2008} shows that above $e_\oplus \approx 0.06$ the analytic Rice tail slightly overpredicts the simulated histogram. We therefore adopt $P_{\text{tot}}(T_1) = 0.99$ and $P_{\text{tot}}(T_2) = 0.01$ as our headline probabilistic definitions of $T_1$ and $T_2$ (corresponding to $e_{\text{crit}} \approx 0.0034$ and $0.0657$ at $1\text{ Gyr}$), while reporting $95\%/5\%$, $99.9\%/0.1\%$, and fixed-extreme ($e_\oplus = 0$ and $0.058$ or $0.0679$) definitions as sensitivity cases. We also define the dimensionless flickering ratio $\mathcal{F} \equiv (T_2 - T_1)/T_1$.
+
+\subsection{Lunar Eccentricity Evolution and Solar Perturbative Stretching (Model M4)} \label{sec:m4}
+
+As the Moon recedes, $q(t)$ departs from simple proportionality $q_0\,a(t)/a_0$ for two reasons: secular tidal evolution of the Moon's mean eccentricity $e_M(t)$, and stronger three-body solar gravitational stretching (evection and variation) as the ratio $n/n_\oplus$ decreases.
+
+First, following \citet{goldreich1963}, \citet[Section~4.10, Eq.~4.198]{murray1999}, and \citet[Table~11]{williams2016}, we decompose $\dot{e}_M$ into Earth-tide pumping proportional to lunar recession and lunar-body damping scaling as $e_M a^{-13/2}$:
+\begin{equation}
+\frac{de_M}{dt} = K \frac{e_M}{a}\frac{da}{dt} + \lambda_M \dot{e}_{M,\text{Moon},0} \left(\frac{e_M}{e_{M,0}}\right) \left(\frac{a}{a_0}\right)^{-13/2}, \label{eq:dedt}
+\end{equation}
+where $\lambda_M$ scales solid-Moon tidal damping relative to today ($\lambda_M = 1$ default). Because equation~(\ref{eq:dedt}) is linear in $\ln e_M$, it integrates exactly for any distance trajectory $a(t)$:
+\begin{equation}
+\begin{aligned}
+e_M(t) = e_{M,0} \left(\frac{a(t)}{a_0}\right)^{K} \exp\!\Bigg[&\frac{\lambda_M \dot{e}_{M,\text{Moon},0}}{e_{M,0}} \\
+&\times \int_0^t \left(\frac{a(t')}{a_0}\right)^{-13/2} dt'\Bigg].
+\end{aligned} \label{eq:em_exact}
+\end{equation}
+Calibrating $K$ to reproduce today's LLR Earth-tide rate $\dot{e}_{M,\oplus,0} = +20.74 \times 10^{-12}\text{ yr}^{-1}$ at $\dot{a}_0 = 38.30\text{ mm yr}^{-1}$ gives $K_{\text{LLR}} = 3.792$ (scenario E2; calibrating against the Earth-only $\dot{a}_\oplus = 38.71\text{ mm yr}^{-1}$ gives $3.751$, a $1\%$ difference). For a low-eccentricity orbit around a rapidly rotating planet, \citet[Eqs.~21--22]{goldreich2009} give the constant-$Q$ relations $\dot{e}_{M,\oplus}/e_M = (57/8) n (k_2/Q)_\oplus (M_M/M_\oplus)(R_\oplus/a)^5$ and $\dot{a}_\oplus/a = 3 n (k_2/Q)_\oplus (M_M/M_\oplus)(R_\oplus/a)^5$, giving $K_{\text{CPL}} = (57/8)/3 = 19/8 = 2.375$ (scenario E2$-$). Because today's elevated $K_{\text{LLR}}$ arises from near-resonance of the oceanic $\text{N}_2$ constituent, which need not persist across tectonic cycles, we take $K \in [2.375, 3.792]$ with $\lambda_M = 1$ (E2$-$ to E2) as the physically plausible range, while evaluating E0 ($e_M = e_{M,0}$ fixed), E1 ($\dot{e}_M = +1.50 \times 10^{-11}\text{ yr}^{-1}$ held constant at $\dot{a}_0$), and E2+ ($K = 3.792, \lambda_M = 0$) as sensitivity cases.
+
+Second, to determine how $q(t)/a(t)$ responds to changes in $e_M$ and $a$, we performed $11$ direct $200$-year three-body Sun--Earth--Moon integrations using an eighth-order Dormand--Prince Runge--Kutta integrator (\texttt{DOP853}, relative tolerance $10^{-10}$; \texttt{m4\_orbit\_runs.py}). In each run, semimajor axis $a_n = (\mu_{\text{EM}}/n^2)^{1/3}$ is measured from the fitted mean motion $n$---matching the LLR definition of $\dot{a}_0$---and initial osculating eccentricity is iteratively adjusted via the secant method until time-averaged osculating eccentricity matches the target $e_M$ to $< 2 \times 10^{-5}$. Parabolic interpolation refines all perigees occurring near Earth's aphelion ($r_\odot > 0.9995\,\text{au}[1 + e_{\oplus,0}]$; ${\sim}180$--$217$ perigees per run). Fitting least squares through the present-day calibration run yields, with $x(t) \equiv a(t)/a_0 - 1$,
+\begin{equation}
+\frac{q(t)}{a(t)} = \left[\frac{q_0}{a_0} - \beta\bigl(1 + \delta x(t)\bigr)\bigl(e_M(t) - e_{M,0}\bigr)\right]\bigl(1 + \gamma x(t)\bigr), \label{eq:qshape}
+\end{equation}
+with $\beta = 1.19$ (fitted $1.193$), $\gamma = -0.041$ ($-0.0410$), and $\delta = 0.45$ ($0.44$). Equation~(\ref{eq:qshape}) reproduces all $11$ three-body runs to within $0.025$ percentage points in $q/a$ (${\sim}97\text{ km}$). Notably, $\gamma = -0.041 < 0$ shows that at fixed mean eccentricity, stronger solar perturbation farther out stretches aphelion perigee slightly closer than strict proportionality, delaying $T_2$ by ${\sim}30\text{ Myr}$ at $\dot{a}_0$.
+
+\subsection{Physical Lunar Recession Histories and Geological Calibration (Model M5)} \label{sec:m5}
+
+For scenarios driven by normalized terrestrial tidal dissipation $f(t)$ at fixed lunar orbit ($f(0) = 1$ for modern oceans), orbital expansion obeys
+\begin{equation}
+\frac{da}{dt} = \dot{a}_0\,f(t)\left(\frac{a}{a_0}\right)^{-11/2}, \label{eq:dadt}
+\end{equation}
+which separates and integrates analytically on a $1\text{ Myr}$ trapezoidal grid:
+\begin{equation}
+a(t) = a_0 \left[1 + \frac{13}{2}\frac{\dot{a}_0}{a_0}\int_0^t f(t')\,dt'\right]^{2/13}. \label{eq:a_exact}
+\end{equation}
+Four scenario families span current geophysical theory:
+\begin{enumerate}
+    \item \textbf{S1 (Modern dissipation upper bound):} $f(t) = 1$ indefinitely. Because S1 run backward ($t < 0$) collapses the Moon to $a = 0$ at $1.544\text{ Ga}$---violating every Precambrian datum older than $1.5\text{ Ga}$---it is treated strictly as a fast-recession bound rather than a weighted forecast.
+    \item \textbf{S2 (Supercontinent ocean-tide trajectories):} $f(t)$ follows the four digitized global $\text{M}_2$ dissipation curves of \citet[Fig.~3]{davies2020}---Pangaea Ultima ($0$--$250\text{ Myr}$), Novopangaea ($0$--$200\text{ Myr}$), Aurica ($0$--$250\text{ Myr}$), and Amasia ($0$--$200\text{ Myr}$)---rescaled by $0.4\%$--$1.4\%$ so $f(0) = 1$, and transitions thereafter to the geological long-term mean $f_{\text{after}}$ (S4).
+    \item \textbf{S3 (Analytical ocean-resonance trajectory):} $a(t)$ follows the $4.5\text{ Gyr}$ forward integration of \citet[Fig.~6B, $h = 2.3\text{ km}, \tilde{T} = 40$]{tyler2021}, digitized at pixel resolution from the published plate and anchored to $a(0) = a_0$.
+    \item \textbf{S4 (Deep-time geological mean):} Constant $f$ calibrated by inverting equation~(\ref{eq:a_exact}) through each of six primary Precambrian sedimentary distance constraints ($1.215$--$3.22\text{ Ga}$):
+\end{enumerate}
+\begin{equation}
+f_{\text{const}}(t_{\text{age}}, a_{\text{obs}}) = \frac{1 - (a_{\text{obs}}/a_0)^{13/2}}{(13/2)(\dot{a}_0 / a_0)\,t_{\text{age}}}. \label{eq:fconst}
+\end{equation}
+Because the Mesoproterozoic points ($1.215$--$1.634\text{ Ga}$) require $f = 0.592$--$0.683$ whereas Paleoproterozoic and Archean points ($2.46$--$3.22\text{ Ga}$) require $f = 0.430$--$0.432$, S4 spans three benchmark levels: S4-low ($f = 0.43$), S4 central ($f = 0.60$, median $0.595$), and S4-high ($f = 0.68$).
+
+\subsection{Monte Carlo Propagation, Sensitivity Ranking, and Ocean-Loss Cutoff (Model M6 and H3)} \label{sec:m6}
+
+In Model M6 (\texttt{run\_m6.py}), $N = 4{,}000$ stratified Monte Carlo realizations (fixed seed \texttt{20261126}, $1{,}000$ per group S1--S4) sample: (i) scenario family, weighted equally across the three physically viable groups ($\text{S2} : \text{S3} : \text{S4} = 1/3 : 1/3 : 1/3$, $\text{S1} = 0$), with equal S1--S4 weighting ($1/4$ each) reported as a sensitivity test; (ii) supercontinent realization uniformly among the four S2 configurations; (iii) long-term dissipation $f \sim \mathcal{U}(0.43, 0.68)$ for S4 and post-supercontinent S2; (iv) present-day recession rate $\dot{a}_0 \sim \mathcal{U}(37.3, 39.3)\text{ mm yr}^{-1}$ ($\pm 1\text{ mm yr}^{-1}$ climate sensitivity; \citealt{kiani2025}), unused in S3; (v) solar track, assigning weight $1/2$ to \citet{bahcall2001} and $1/6$ to each of the three MIST matchings so the two stellar codes carry equal total weight; and (vi) terrestrial eccentricity pumping $K \sim \mathcal{U}(2.375, 3.792)$ with $\lambda_M = 1$. One-at-a-time sensitivity swings (``tornado'' decomposition) perturb each input across its full range around the central physical baseline (S4 with $f = 0.60$, $\dot{a}_0 = 38.30\text{ mm yr}^{-1}$, Bahcall Sun, $K = 3.083$).
+
+In Model H3 (\texttt{run\_h3.py}), abrupt ocean loss at epoch $t_{\text{ocean}}$ switches $f(t)$ for $t > t_{\text{ocean}}$ to the solid-Earth body-tide fraction $f_{\text{solid}} = 0.05$ \citep[Section~5.3 and Table~6]{williams2016}. Using Bahcall's Table~2 luminosity track, the 3D global climate model runaway-greenhouse threshold of \citet[$375\text{ W m}^{-2} \approx +10\%$ insolation above modern $340\text{ W m}^{-2}$]{leconte2013} occurs at $t_{\text{ocean}} \approx 1.1\text{ Gyr}$, whereas the rapid moist-greenhouse water-loss regime of \citet[$+19\%$ to $+21\%$ solar constant]{wolf2015} occurs at $t_{\text{ocean}} \approx 2.0$--$2.2\text{ Gyr}$. We evaluate deterministic delays across $t_{\text{ocean}} \in [0.6, 2.4]\text{ Gyr}$ and rerun the $4{,}000$-sample Monte Carlo drawing $t_{\text{ocean}} \sim \mathcal{U}(1.1, 2.2)\text{ Gyr}$ independently of the solar-track draw (the window itself comes from Bahcall's luminosity track).
+
+\begin{deluxetable*}{lllp{3.1cm}}
+\tabletypesize{\scriptsize}
+\setlength{\tabcolsep}{3pt}  % keeps the table inside the text width
+\tablewidth{0pt}
+\tablecaption{Summary of Model Validation Checks Against Independent Observational, Ephemeris, and Geological Benchmarks \label{tab:validation}}
+\tablehead{
+\colhead{Validation Test} & \colhead{Model Result} & \colhead{Benchmark Target} & \colhead{Reference}
+}
+\startdata
+Aphelion solar diameter ($e_{\oplus,0} = 0.0167$) & $1{,}886\farcs9$ & $1{,}887\farcs7$ ($-0.04\%$; Auwers $R_\odot$) & \citet{meeus2003} \\
+Present best-case margin (sub-lunar / geocentric) & $+8.18\%$ / $+6.24\%$ & $+8.2\%$ / $+6.25\%$ & \citet{meeus2003, fienberg2006} \\
+Central-eclipse split: total / hybrid / annular & $41.6\% / 6.7\% / 51.6\%$ & $41.4\% / 7.5\% / 51.1\%$ ($N=7{,}604$) & \citet{espenak2006} \\
+Published estimates reproduced ($8$ values) & All $8$ within $3.2\%$ & Stated dates ($246$--$3{,}537\text{ Myr}$) & Table~\ref{tab:repro} (Holmes: note a) \\
+Solar radius at age $7.13\text{ Gyr}$ (BP2000 vs.\ SS08) & $1.1117$ vs.\ $1.1048\,R_{\odot,0}$ & Agreement within $0.61\%$ & \citet{bahcall2001}; \citet{schroder2008} \\
+Rice PDF peaks at $0.5, 2.5, 5.0\text{ Gyr}$ & $27.1, 26.8, 26.4$ at $e \approx 0.025$ & $\approx 27, 26.5, 26$ & \citet[Fig.~13]{laskar2008} \\
+3-body run: mean $e_M$ and $q_{\text{aph}}$ today & $0.0546$; $357{,}593\text{ km}$ & $0.0549$; $357{,}345\text{ km}$ ($+0.07\%$) & \citet{williams2016, meeus2003} \\
+Analytic shape formula vs.\ $11$ three-body runs & Max residual $0.025\%$ ($97\text{ km}$) & Exact 3-body perigees & \texttt{m4\_orbit\_runs.py} \\
+Present lunar eccentricity rate (scenario E2) & $+15.02 \times 10^{-12}\text{ yr}^{-1}$ & $(+15.0 \pm 1.0) \times 10^{-12}\text{ yr}^{-1}$ & \citet[Table~11]{williams2016} \\
+Past lunar $e_M$ at $2.46\text{ Ga}$ (scenario E2$-$) & $0.0578$ (vs.\ $0.0549$ today) & ``Relatively constant'' to $3\text{ Ga}$ & \citet[Fig.~7b]{daher2021} \\
+Digitized Davies Fig.\ 3 means (Aurica / Amasia) & $0.648$ / $0.733$ ($15$ pts $\le 0.06$) & $0.64$ / ${\sim}0.70$ stated in text & \citet[Sects.~3--4]{davies2020} \\
+Digitized Tyler Fig.\ 6B synodic/sidereal month & Within $0.04\text{ days}$ ($0.13\%$) & Panel F month curve ($0.5$--$3.5\text{ Gyr}$) & \citet[Fig.~6F]{tyler2021} \\
+\enddata
+\end{deluxetable*}
+
+\section{Validation and Reproduction of Previous Estimates} \label{sec:validation}
+
+\subsection{Present-Day Calibration and Five-Millennium Central Eclipse Proportions} \label{sec:val_canon}
+
+Before projecting into the deep future, every component of the model was subjected to $121$ automated unit and physical validation tests (\texttt{test\_eclipse\_model.py}), all passing. Table~\ref{tab:validation} summarizes the primary validation benchmarks.
+
+A particularly stringent end-to-end test of present-day calibration is reproducing the observed partitioning of central solar eclipses without adjustable parameters (\texttt{eclipse\_share\_check.py}). Integrating the Sun-perturbed lunar orbit over $1{,}000\text{ yr}$ ($12{,}355$ conjunctions in ecliptic longitude, mean conjunction distance $381{,}581\text{ km}$, range $357{,}128$--$406{,}667\text{ km}$) yields $1{,}571$ central eclipses ($|\gamma| = |d \sin\beta_M / R_\oplus| < 1$). Classifying each central eclipse with $k = 0.272274$ and $R_{\odot,0} = 695{,}700\text{ km}$---total if the umbral cone reaches Earth's limb ($\sqrt{d^2 - R_\oplus^2}$), annular if it falls short even at mid-eclipse ($d - R_\oplus\sqrt{1 - \gamma^2}$), and hybrid otherwise---yields $41.6\%$ total, $6.7\%$ hybrid, and $51.6\%$ annular. The largest difference from the $7{,}604$ central eclipses of the \textit{Five Millennium Canon} ($41.4\%$, $7.5\%$, and $51.1\%$; \citealt{espenak2006}) is about $0.7$ percentage points, within the $\pm 1.3$ percentage point multinomial sampling error. Notably, an unweighted average across all $12{,}355$ new Moons underpredicts total eclipses ($39.7\%$) because closer lunar distances subtend a wider central-eclipse latitude window $\arcsin(R_\oplus/d)$; weighting by $\arcsin(R_\oplus/d)$ restores $41.6\%$ total, $6.9\%$ hybrid, and $51.5\%$ annular.
+
+\begin{deluxetable*}{llrrrp{5.1cm}}
+\tabletypesize{\scriptsize}
+\tablewidth{0pt}
+\tablecaption{Diagnostic Reproduction of Published Eclipse-Extinction Estimates and Reconciliation of Their Assumptions \label{tab:repro}}
+\tablehead{
+\colhead{Source and Kind} & \colhead{Quantity Quoted} & \colhead{Reported} & \colhead{Reprod.} & \colhead{Diff.} & \colhead{Dominant Reason for Departure} \\
+\colhead{} & \colhead{} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(\%)} & \colhead{from Physical Constraints}
+}
+\startdata
+\citet{odenwald2024}, blog & Last total eclipse & $246$ & $246$ & $-0.2$ & Quadratic Moon fit implies ${\sim}4.5\text{ cm yr}^{-1}$ retreat (text says ${\sim}3$); Sun $1.1\%$ oversized; solar slope $8.9\%\text{ Gyr}^{-1}$ ($2.3\times$ BP2000); geocentric \\
+\citet{gonzalez1999}, RAS feature & Uninterrupted ``perfect'' ($\ge 30\arcsec$) & ${\sim}250$ & $256$ & $+2.4$ & Canceling errors: extrapolating \citet{simon1994} $\dot{e}_M = -1.6\times 10^{-8}\text{ cy}^{-1}$ cuts $322\text{ Myr}$, while oversized $35\arcmin11\arcsec$ Moon adds $250\text{ Myr}$ \\
+\citet{gonzalez1999}, RAS feature & Uninterrupted totality ($T_1$) & ${\sim}300$ & $307$ & $+2.2$ & Same cancellation ($-383\text{ Myr}$ from $\dot{e}_M < 0$ vs.\ $+252\text{ Myr}$ from $35\arcmin11\arcsec$ Moon), plus constant $3.82\text{ cm yr}^{-1}$ recession \\
+\citet{popinchalk2024}, preprint & Last total eclipse & ${\sim}380$ & $388$ & $+2.1$ & Uses mean perigee ($e_M = 0.0549$, $-174\text{ Myr}$), geocentric observer ($-179\text{ Myr}$), a Sun $1{,}900\farcs7$ across implied by his rounded $234{,}400$-mile threshold ($0.9\%$ smaller than at $1\text{ au}$, $+98\text{ Myr}$; with the true $1$-au Sun his setup gives $291\text{ Myr}$), static Sun ($+175\text{ Myr}$), and smaller terms (recession rule $+3$, lunar radius $+9\text{ Myr}$) ($T_1$-like) \\
+\citet{fienberg2006}, magazine & Simple total-eclipse end & $>600$ & $596$ & $-0.7$ & Accidental cancellation: geocentric observer ($-179\text{ Myr}$) nearly offsets omitted solar expansion ($+223\text{ Myr}$) at $e_{\oplus,0} = 0.0167$ and $3.8\text{ cm yr}^{-1}$ \\
+\citet{meeus2002}, book & Intermittency onset ($T_1$) & ${\sim}620$ & $636$ & $+2.5$ & Circular Earth orbit ($e_\oplus = 0$), constant $3.8\text{ cm yr}^{-1}$, static Sun ($+175\text{ Myr}$ vs.\ growing Sun), fixed lunar $e_M$ \\
+\citet{meeus2002}, book & Final total eclipse ($T_2$) & ${\sim}1{,}210$ & $1{,}249$ & $+3.2$ & Extreme Earth orbit ($e_\oplus \approx 0.058$), constant $3.8\text{ cm yr}^{-1}$ (too fast), static Sun ($+358\text{ Myr}$); fast recession and static Sun partially cancel \\
+\citet{holmes_undated}, web page & Meeus at $1.3\text{ cm yr}^{-1}$ & $3{,}537$ & $3{,}651$ & $+3.2$ & Illustrative step before adding solar growth; violates H2 solar-expansion bound \\
+\citet{holmes_undated}, web page & Final total eclipse ($T_2$) & ${\sim}1{,}170$ & $1{,}173$\tablenotemark{a} & $+0.2$ & Unreferenced $1.3\text{ cm yr}^{-1}$ and linear $9.1\%\text{ Gyr}^{-1}$ solar growth ($>2\times$ BP2000), plus $\dot{e}_M = +0.0143\text{ Gyr}^{-1}$ \\
+\enddata
+\tablenotetext{a}{Model M1 (\texttt{eclipse\_model.py}) includes Holmes's stated secular eccentricity rate $\dot{e}_M = +0.0143\text{ Gyr}^{-1}$, mapped to the closest approach with the orbit-run response ($\beta = 1.19$, $\delta = 0.45$), giving $1{,}173\text{ Myr}$ ($+0.2\%$). With a Keplerian response ($\beta = 1$, $\delta = 0$) it gives $1{,}133\text{ Myr}$ ($-3.2\%$), and without the eccentricity rise $979\text{ Myr}$ ($-16.3\%$) (\texttt{holmes\_variants}).}
+\end{deluxetable*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{results/paper_fig1_published_reproductions.png}
+\caption{Comparison of published eclipse-extinction dates (filled black circles) with values reproduced from each source's stated assumptions (green diamonds), alongside the probabilistic $5\%$--$95\%$ intervals and medians for intermittency onset $T_1$ (blue shaded band and dashed line) and the $1\%$ threshold $T_2$ (orange shaded band and dashed line) derived in Model M6. For \citet{holmes_undated}, the open gray square shows the Model M1 partial reproduction without lunar eccentricity growth ($979\text{ Myr}$), connected by a dotted line to the full reproduction incorporating his stated $\dot{e}_M = +0.0143\text{ Gyr}^{-1}$ ($1{,}173\text{ Myr}$). \label{fig:repro}}
+\end{figure*}
+
+\subsection{Resolving the Factor-of-Five Disagreement Among Existing Estimates} \label{sec:val_repro}
+
+Table~\ref{tab:repro} and Figure~\ref{fig:repro} compare all published eclipse-extinction dates with our reproductions from each author's stated inputs. All eight estimates are reproduced in Model M1 to within $3.2\%$; \citet{holmes_undated}'s $1{,}170\text{ Myr}$ is matched ($1{,}173\text{ Myr}$, $+0.2\%$) only once his secular lunar eccentricity rise is included ($979\text{ Myr}$, $-16.3\%$, without it), showing that the published factor-of-five spread stems from differing physical assumptions and definitions.
+
+Step-by-step waterfall traces reveal three systematic sources of divergence:
+\begin{enumerate}
+    \item \textit{Conflating $T_1$ and $T_2$:} Meeus's two dates ($620$ and $1{,}210\text{ Myr}$) correspond closely to $e_\oplus = 0$ ($636\text{ Myr}$) and $e_\oplus = 0.058$ ($1{,}249\text{ Myr}$), yielding a flickering ratio $\mathcal{F} = 0.95$ (reproduced: $0.96$). Authors quoting ${\sim}250$--$620\text{ Myr}$ (Gonzalez, Popinchalk, Fienberg, Meeus's first date) describe $T_1$ or present-$e_\oplus$ crossings, whereas Meeus's $1{,}210\text{ Myr}$ and Holmes's $1{,}170\text{ Myr}$ describe $T_2$.
+    \item \textit{Internal inconsistencies in polynomial fits and short-term ephemerides:} Starting from Odenwald's $246\text{ Myr}$ ($T^2 - 27T + 2010$ vs.\ $17T + 1908\text{ arcsec}$, $T$ in $100\text{ Myr}$), replacing his lunar polynomial with $\dot{a}_0 = 38.30\text{ mm yr}^{-1}$ adds $+34\text{ Myr}$, Meeus's $q_0$ and $k$ shift by $-15\text{ Myr}$, moving the observer to Earth's surface adds $+95\text{ Myr}$, correcting his oversized present aphelion Sun ($1{,}908\arcsec$ vs.\ $1{,}886\farcs9$) adds $+60\text{ Myr}$, and replacing his $8.9\%\text{ Gyr}^{-1}$ linear solar growth with Bahcall's solar model adds $+162\text{ Myr}$, reaching our M2 $e_{\oplus,0}$ baseline of $583\text{ Myr}$. Similarly, Gonzalez's $256\text{ Myr}$ perfect-eclipse reproduction rests on extrapolating \citet{simon1994}'s millennial polynomial term $\dot{e}_M = -1.6 \times 10^{-8}\text{ cy}^{-1}$ over $10^8\text{ yr}$, which drives lunar perigee outward at $61{,}504\text{ km Gyr}^{-1}$---nearly double the $33{,}753\text{ km Gyr}^{-1}$ tidal recession and opposite in sign to LLR's measured $+1.50 \times 10^{-11}\text{ yr}^{-1}$. Removing that unphysical decline jumps his perfect-eclipse date by $+322\text{ Myr}$ (to $578\text{ Myr}$), which was masked in his calculation because his stated maximum Moon ($35\arcmin11\arcsec$) exceeds the largest angular diameter the Moon ever attains even at extreme perihelion perigee ($34\farcm14$ at $356{,}371\text{ km}$; $34\farcm02$ at aphelion perigee $357{,}345\text{ km}$), inflating his baseline by $+250\text{ Myr}$.
+    \item \textit{Compensating omissions:} In \citet{fienberg2006}, placing the observer at Earth's center shortens totality by $179\text{ Myr}$ while omitting solar growth extends it by $223\text{ Myr}$, yielding $596\text{ Myr}$ vs.\ our M2 baseline of $583\text{ Myr}$ by coincidence. In \citet{meeus2002}, omitting solar growth inflates $T_2$ by $+358\text{ Myr}$ ($1{,}239$ vs.\ $881\text{ Myr}$), which accidentally masks much of the downward bias from extrapolating today's rapid $3.8\text{ cm yr}^{-1}$ recession rate.
+\end{enumerate}
+
+\begin{deluxetable*}{llrrrrrrrl}
+\tabletypesize{\scriptsize}
+\setlength{\tabcolsep}{2pt}  % keeps the table inside the text width
+\tablewidth{0pt}
+\tablecaption{Precambrian Earth--Moon Distance Constraints and Constant-Dissipation Backward Residuals \label{tab:rock}}
+\tablehead{
+\colhead{Age} & \colhead{Geological Unit} & \colhead{$a_{\text{obs}}$} & \colhead{Pub.\ Error\tablenotemark{a}} & \colhead{$1\sigma$} & \colhead{Exact} & \colhead{S4-low} & \colhead{S4} & \colhead{S4-high} & \colhead{Source} \\
+\colhead{(Ga)} & \colhead{and Method} & \colhead{(km)} & \colhead{(km)} & \colhead{(km)} & \colhead{$f_{\text{const}}$} & \colhead{($f=0.43$)} & \colhead{($f=0.60$)} & \colhead{($f=0.68$)} & \colhead{}
+}
+\startdata
+$1.215$ & Yemahe, cyclostrat. & $341{,}370$ & $\pm 1{,}700$ ($1\sigma$) & $1{,}700$ & $0.683$ & $+11.4\sigma$ & $+4.1\sigma$ & $+0.2\sigma$ & \citet{zhou2024} \\
+$1.400$ & Xiamaling, cyclostrat. & $340{,}900$ & $\pm 2{,}600$ ($2\sigma$) & $1{,}300$ & $0.598$ & $+11.8\sigma$ & $-0.2\sigma$ & $-7.1\sigma$ & \citet{meyers2018} \\
+$1.480$ & Wumishan, cyclostrat. & $333{,}560$ & $\pm 2{,}100$ ($1\sigma$) & $2{,}100$ & $0.628$ & $+9.8\sigma$ & $+1.6\sigma$ & $-3.2\sigma$ & \citet{zhou2024} \\
+$1.634$ & Chuanlinggou, cyclostrat. & $330{,}290$ & $\pm 1{,}640$ ($1\sigma$) & $1{,}640$ & $0.592$ & $+12.1\sigma$ & $-0.7\sigma$ & $-8.7\sigma$ & \citet{zhou2024} \\
+$1.787$\tablenotemark{b} & Paleoprot.\ cyclostrat. & $330{,}512$ & $+1{,}446/{-}877$ & ${\sim}1{,}150$ & $0.540$ & $+15{,}256\text{ km}$ & $-10{,}196\text{ km}$ & $-27{,}497\text{ km}$ & \citet{fan2026} \\
+$2.460$ & Joffre BIF, cyclostrat. & $321{,}800$ & $\pm 6{,}500$ ($2\sigma$) & $3{,}250$ & $0.430$ & $+0.0\sigma$ & $-25.8\sigma$ & Coll.\ $2.27\text{ Ga}$ & \citet{lantink2022} \\
+$3.220$ & Moodies, rhythmites & $269{,}080$ & ${\sim}0.70\,a_0$ & \nodata & $0.432$ & $+2{,}001\text{ km}$ & Coll.\ $2.57\text{ Ga}$ & Coll.\ $2.27\text{ Ga}$ & \citet{eulenfeld2023} \\
+\enddata
+\tablenotetext{a}{\citet{zhou2024} report $1\sigma$ uncertainties, whereas \citet{meyers2018} and \citet{lantink2022} report $2\sigma$ uncertainties. Both are halved to $1\sigma$ here, as in \texttt{eclipse\_model.py} (\texttt{ROCK\_RECORD}), and residuals are computed by \texttt{run\_m5.py}. The weighted least-squares fit to the five primary points with uncertainties gives $f_{\text{WLS}} = 0.528$ ($\chi^2 = 237.0$, $4\text{ d.o.f.}$); because S4 levels ($0.43, 0.60, 0.68$) are defined from the minimum, median ($0.595$), and maximum of $f_{\text{const}}$ across the six primary central values, all forward trajectories are unaffected.}
+\tablenotetext{b}{Supporting datum: mean of two non-independent methods ($329{,}732^{+888}_{-877}\text{ km}$ and $331{,}292^{+1{,}446}_{-1{,}418}\text{ km}$) on the same section.}
+\end{deluxetable*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{results/m5_recession_histories.png}
+\caption{Past and future Earth--Moon semimajor axis trajectories across recession scenarios S1--S4 compared with Precambrian geological constraints (filled circles: primary data; open square: supporting \citealt{fan2026} datum; note that the plotted error bar on the $2.46\text{ Ga}$ \citealt{lantink2022} point shows the published $\pm 6{,}500\text{ km}$ $2\sigma$ range). In the past ($t < 0$), constant modern dissipation S1 (blue) collapses to $a = 0$ at $1.54\text{ Gyr}$ ago, whereas the S4 band ($f = 0.43$--$0.68$, gold shading; $f = 0.60$ solid gold curve) brackets the Mesoproterozoic and Paleoproterozoic--Archean regimes. In the future ($t > 0$), colored dots mark the $1\%$ threshold $T_2$ ($99\%/1\%$ definition, scenario E2) along S1, S2 (four supercontinents, orange), S4 (gold), and S3 (\citealt{tyler2021} ocean-resonance curve, green). \label{fig:recession}}
+\end{figure*}
+
+\subsection{Solar Track Cross-Checks, Orbit-Integration Fidelity, and Deep-Time Geological Consistency} \label{sec:val_rock}
+
+Across the four full solar tracks (Bahcall BP2000 and MIST matched by age, radius, and luminosity), solar radius at $+1\text{ Gyr}$ spans $1.0361$--$1.0430\,R_{\odot,0}$, moving constant-rate $T_2$ across only $853$--$895\text{ Myr}$ (a $42\text{ Myr}$ spread). Input-constant swaps (\texttt{check\_constants.py}) likewise confirm insensitivity to modern metrological debates: adopting \citet{emilio2012}'s transit solar radius ($696{,}342\text{ km}$) shifts M3 $T_2$ by $-6.8\text{ Myr}$, \citet{brown1998}'s photospheric radius ($695{,}508\text{ km}$) by $+2.0\text{ Myr}$, \citet{takata2024}'s acoustic radius ($695{,}780\text{ km}$, as quoted by \citealt{rozelot2026}) by $-0.8\text{ Myr}$, NASA's $k = 0.272281$ by $+0.2\text{ Myr}$, and meteoritic solar age $4.567\text{ Gyr}$ by $+0.2\text{ Myr}$.
+
+In contrast, backward integration of equation~(\ref{eq:a_exact}) against the seven Precambrian geological distance proxies (Table~\ref{tab:rock} and Figure~\ref{fig:recession}) demonstrates why constant modern dissipation (S1) is untenable and why S4 must be treated as a distribution rather than a single constant. No single constant $f$ fits the geological archive ($\chi^2 = 237.0$ for $4\text{ d.o.f.}$ with $1\sigma$ uncertainties; \texttt{m5\_results.md}). Time-averaged tidal dissipation rose from $f \approx 0.43$ prior to $2.46\text{ Ga}$ to $f \approx 0.59$--$0.68$ over the past $1.6\text{ Gyr}$, and to $f = 1.0$ in today's resonant Atlantic, confirming that future constant-mean baselines must span $f \in [0.43, 0.68]$. Likewise, running lunar eccentricity equation~(\ref{eq:em_exact}) backward to $2.46\text{ Ga}$ at the average recession rate shows that $K_{\text{CPL}} = 2.375$ (E2$-$) keeps $e_M = 0.0578$ nearly invariant---matching the explicit ocean-tide result of \citet[Fig.~7b]{daher2021}---whereas E2 lowers past $e_M$ by $18\%$ ($0.0450$) and omitting lunar damping (E2+) halves it ($0.0280$).
+
+\section{Results} \label{sec:results}
+
+\subsection{Progression Across Hierarchical Models (M0--M5)} \label{sec:res_m0m5}
+
+Tracing a single benchmark trajectory from M0 through M5 illustrates how competing physical effects reshape eclipse lifetimes:
+\begin{enumerate}
+    \item \textit{Static Sun vs.\ Growing Sun (M0 $\to$ M2):} At constant $\dot{a}_0 = 38.30\text{ mm yr}^{-1}$ and fixed $e_M$, adding Bahcall's solar expansion brings $e_\oplus = 0$ ($T_1$) forward by $175\text{ Myr}$ ($631 \to 456\text{ Myr}$) and $e_\oplus = 0.058$ ($T_2$) forward by $358\text{ Myr}$ ($1{,}239 \to 881\text{ Myr}$), cutting lifetimes by $28\%$--$29\%$.
+    \item \textit{Fixed Extremes vs.\ Chaotic Eccentricity Statistics (M2 $\to$ M3):} Replacing $e_\oplus \in \{0, 0.058\}$ with \citet{laskar2008}'s Rice survival thresholds ($99\%/1\%$) shifts $(T_1, T_2)$ at $\dot{a}_0$ from $(456, 881)\text{ Myr}$ to $(482, 934)\text{ Myr}$ ($\mathcal{F} = 0.94$), because $e_\oplus$ exceeds $0.058$ roughly $3.0\%$--$3.2\%$ of the time ($e_{0.01} = 0.0657$ at $1\text{ Gyr}$).
+    \item \textit{Static Lunar Orbit Shape vs.\ Three-Body Stretching and Tidal $\dot{e}_M$ (M3 $\to$ M4):} At constant $\dot{a}_0$, solar perigee stretching ($\gamma = -0.041$) delays $(T_1, T_2)$ slightly to $(498, 964)\text{ Myr}$ (E0). Adding tidal lunar eccentricity pumping delays $(T_1, T_2)$ substantially to $(544, 1{,}064)\text{ Myr}$ under constant-$Q$ pumping (E2$-$) and $(606, 1{,}212)\text{ Myr}$ under modern LLR ratios (E2), because each $+0.01$ rise in $e_M$ brings aphelion perigee $1.28\%$ closer.
+    \item \textit{Constant $\dot{a}_0$ vs.\ Physical Recession Histories (M4 $\to$ M5):} Incorporating the $a^{-11/2}$ weakening of tidal torque and sub-modern future ocean dissipation pushes both dates into the $0.7$--$2.1\text{ Gyr}$ regime (Table~\ref{tab:m5} and Figure~\ref{fig:prob}).
+\end{enumerate}
+
+\begin{deluxetable*}{lrrrrcccc}
+\tabletypesize{\scriptsize}
+\setlength{\tabcolsep}{4pt}  % keeps the table and its caption inside the text width
+\tablewidth{0pt}
+\tablecaption{Deterministic Threshold Dates ($T_1$ and $T_2$) Across Physical Recession Histories (Model M5; $99\%/1\%$ Thresholds, Bahcall Sun) \label{tab:m5}}
+\tablehead{
+\colhead{Scenario} & \colhead{$\bar{\dot{a}}_{0-0.25}$} & \colhead{$\bar{\dot{a}}_{0-1}$} & \colhead{$a(+1\text{ Gyr})$} & \colhead{$a(+2\text{ Gyr})$} & \colhead{E0: $T_1 / T_2$} & \colhead{E2$-$: $T_1 / T_2$} & \colhead{E2: $T_1 / T_2$} & \colhead{$\mathcal{F}$} \\
+\colhead{} & \colhead{($\text{cm yr}^{-1}$)} & \colhead{($\text{cm yr}^{-1}$)} & \colhead{(km)} & \colhead{(km)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(E2)}
+}
+\startdata
+S1: Modern dissipation ($f = 1$, bound) & $3.59$ & $3.07$ & $415{,}094$ & $436{,}814$ & $547 / 1{,}134$ & $595 / 1{,}237$ & $661 / 1{,}383$ & $1.09$ \\
+S2: Pangaea Ultima \citep{davies2020} & $3.35$ & $2.23$ & $406{,}665$ & $421{,}871$ & $672 / 1{,}418$ & $709 / 1{,}477$ & $774 / 1{,}603$ & $1.07$ \\
+S2: Novopangaea \citep{davies2020} & $1.92$ & $1.93$ & $403{,}731$ & $419{,}484$ & $763 / 1{,}497$ & $782 / 1{,}537$ & $838 / 1{,}652$ & $0.97$ \\
+S2: Aurica \citep{davies2020} & $2.45$ & $2.04$ & $404{,}808$ & $420{,}357$ & $730 / 1{,}468$ & $756 / 1{,}515$ & $815 / 1{,}634$ & $1.01$ \\
+S2: Amasia \citep{davies2020} & $2.55$ & $2.06$ & $405{,}012$ & $420{,}523$ & $724 / 1{,}463$ & $750 / 1{,}511$ & $810 / 1{,}631$ & $1.01$ \\
+S3: Ocean-resonance \citep{tyler2021} & $0.93$ & $0.81$ & $392{,}517$ & $399{,}624$ & $1{,}119 / 2{,}122$ & $1{,}058 / 2{,}021$ & $1{,}097 / 2{,}083$ & $0.90$ \\
+S4-low: Geological low ($f = 0.43$) & $1.60$ & $1.48$ & $399{,}207$ & $411{,}495$ & $877 / 1{,}713$ & $876 / 1{,}709$ & $924 / 1{,}807$ & $0.96$ \\
+S4: Geological central ($f = 0.60$) & $2.21$ & $1.99$ & $404{,}313$ & $419{,}955$ & $745 / 1{,}482$ & $768 / 1{,}525$ & $826 / 1{,}642$ & $0.99$ \\
+S4-high: Geological high ($f = 0.68$) & $2.49$ & $2.22$ & $406{,}598$ & $423{,}632$ & $696 / 1{,}396$ & $725 / 1{,}455$ & $785 / 1{,}579$ & $1.01$ \\
+\enddata
+\end{deluxetable*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{results/paper_fig2_probability_physical.png}
+\caption{Evolution of eclipse geometry and totality probability across physical recession scenarios (with lunar orbital shape E2 and \citealt{bahcall2001} solar evolution). (a) Topocentric umbral diameter of the closest aphelion Moon along S1 (blue solid), S2 Amasia (orange dashed), S4 central (purple solid), and S3 Tyler (green solid), plotted against the expanding aphelion Sun angular-diameter band spanning circular Earth orbit ($e_\oplus = 0$, upper gold dashed boundary) to the $1\%$ high-eccentricity tail ($e_\oplus = 0.066$, lower gold dotted boundary). (b) Corresponding percentage of time $P_{\text{tot}}(t)$ that totality is geometrically possible, alongside the zero-recession solar-only upper bound (H2, gray dashed curve). Horizontal dotted lines mark the $99\%$ ($T_1$) and $1\%$ ($T_2$) thresholds. \label{fig:prob}}
+\end{figure*}
+
+An instructive physical reversal emerges in Table~\ref{tab:m5} under slow recession (S3, $\bar{\dot{a}} = 0.81\text{ cm yr}^{-1}$, and S4-low under E2$-$): because terrestrial eccentricity pumping scales with $da/dt$ whereas solid-Moon eccentricity damping persists independently of ocean tides, lunar damping outweighs terrestrial pumping during slow-recession epochs ($\dot{e}_M < 0$, confirming \citealt{williams2016}). Consequently, $e_M$ shrinks over time in S3, causing E2 ($2{,}083\text{ Myr}$) and E2$-$ ($2{,}021\text{ Myr}$) to terminate totality \textit{earlier} than the fixed-eccentricity E0 model ($2{,}122\text{ Myr}$). Across all physical scenarios, the intermittent flickering era lasts almost exactly as long as the continuous era preceding it ($\mathcal{F} = 0.90$--$1.09$ under $99\%/1\%$).
+
+\subsection{Probabilistic Constraints on the $99\%$ and $1\%$ Thresholds (\texorpdfstring{$T_1$ and $T_2$}{T1 and T2})} \label{sec:res_mc}
+
+Propagating all parameter uncertainties simultaneously in the $4{,}000$-sample Monte Carlo ensemble (Model M6; Table~\ref{tab:mc} and Figure~\ref{fig:mc}) yields our headline constraints:
+\begin{enumerate}
+    \item \textbf{Onset of intermittent totality ($T_1$):} median $840\text{ Myr}$, $16\%$--$84\%$ ($1\sigma$-equivalent) interval $767$--$1{,}078\text{ Myr}$, and $5\%$--$95\%$ interval $730$--$1{,}101\text{ Myr}$.
+    \item \textbf{$1\%$ geometric feasibility threshold ($T_2$):} median $1{,}664\text{ Myr}$, $16\%$--$84\%$ interval $1{,}536$--$2{,}042\text{ Myr}$, and $5\%$--$95\%$ interval $1{,}477$--$2{,}083\text{ Myr}$.
+\end{enumerate}
+
+Under the headline weighting, the cumulative probability of reaching the geometric feasibility threshold ($T_2$) is $0\%$ by $1.0\text{ Gyr}$, $8\%$ by $1.5\text{ Gyr}$, $73\%$ by $2.0\text{ Gyr}$, and $100\%$ by $2.5\text{ Gyr}$ (maximum $T_2$ across all $4{,}000$ realizations: $2{,}142\text{ Myr}$). Including the unphysical S1 upper-speed bound with equal $25\%$ weight shifts the medians modestly downward to $T_1 = 803\text{ Myr}$ and $T_2 = 1{,}600\text{ Myr}$, pulling the 5th percentile of $T_2$ down to $1{,}254\text{ Myr}$ while leaving the 84th and 95th percentiles virtually unchanged ($2{,}027$ and $2{,}078\text{ Myr}$).
+
+\begin{deluxetable*}{llrrrrr}
+\tabletypesize{\footnotesize}
+\tablewidth{0pt}
+\tablecaption{Monte Carlo Probability Distributions for $T_1$ and $T_2$ ($N = 4{,}000$, $99\%/1\%$ Thresholds) \label{tab:mc}}
+\tablehead{
+\colhead{Ensemble / Recession Sub-Group} & \colhead{Quantity} & \colhead{5th Pct.} & \colhead{16th Pct.} & \colhead{Median} & \colhead{84th Pct.} & \colhead{95th Pct.} \\
+\colhead{} & \colhead{} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)}
+}
+\startdata
+\textbf{Headline (S2, S3, S4 equal; S1 bound)} & $\bm{T_1}$ & $\mathbf{730}$ & $\mathbf{767}$ & $\mathbf{840}$ & $\mathbf{1{,}078}$ & $\mathbf{1{,}101}$ \\
+\textbf{Headline (S2, S3, S4 equal; S1 bound)} & $\bm{T_2}$ & $\mathbf{1{,}477}$ & $\mathbf{1{,}536}$ & $\mathbf{1{,}664}$ & $\mathbf{2{,}042}$ & $\mathbf{2{,}083}$ \\
+Sensitivity: S1, S2, S3, S4 equal ($1/4$ each) & $T_1$ & $603$ & $634$ & $803$ & $1{,}066$ & $1{,}096$ \\
+Sensitivity: S1, S2, S3, S4 equal ($1/4$ each) & $T_2$ & $1{,}254$ & $1{,}323$ & $1{,}600$ & $2{,}027$ & $2{,}078$ \\
+Sub-group S1 only ($n = 1{,}000$, upper bound) & $T_1 / T_2$ & \nodata / $1{,}206$ & \nodata & $625 / 1{,}301$ & \nodata & \nodata / $1{,}383$ \\
+Sub-group S2 only ($n = 1{,}000$, supercontinents) & $T_1 / T_2$ & \nodata / $1{,}456$ & \nodata & $791 / 1{,}591$ & \nodata & \nodata / $1{,}729$ \\
+Sub-group S4 only ($n = 1{,}000$, rock-record mean) & $T_1 / T_2$ & \nodata / $1{,}471$ & \nodata & $817 / 1{,}609$ & \nodata & \nodata / $1{,}757$ \\
+Sub-group S3 only ($n = 1{,}000$, Tyler resonance) & $T_1 / T_2$ & \nodata / $1{,}876$ & \nodata & $1{,}076 / 2{,}037$ & \nodata & \nodata / $2{,}122$ \\
+\enddata
+\end{deluxetable*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.88\textwidth]{results/m6_distributions.png}
+\caption{Weighted Monte Carlo probability distributions ($50\text{ Myr}$ bins, $N = 4{,}000$, headline weights) for the onset of totality intermittency $T_1$ (blue histogram; median $840\text{ Myr}$) and the $1\%$ threshold $T_2$ (orange histogram; median $1{,}664\text{ Myr}$), compared with the zero-recession solar-growth upper limit for the \citet{bahcall2001} Sun ($2{,}957\text{ Myr}$, vertical gray line). Bimodality in both distributions reflects the divergence between tectonic/geological-mean recession (${\sim}2\text{ cm yr}^{-1}$, S2 and S4) and spin-controlled post-resonance recession (${\sim}0.8\text{ cm yr}^{-1}$, S3). \label{fig:mc}}
+\end{figure*}
+
+As Figure~\ref{fig:mc} reveals, both $T_1$ and $T_2$ are distinctly bimodal: tectonic supercontinent scenarios (S2, median $T_2 = 1{,}591\text{ Myr}$) and rock-record mean scenarios (S4, median $T_2 = 1{,}609\text{ Myr}$) form a dominant lower-time mode around $1.55$--$1.65\text{ Gyr}$, whereas \citet{tyler2021}'s analytical post-resonance trajectory (S3, median $T_2 = 2{,}037\text{ Myr}$) forms a secondary mode near $2.04\text{ Gyr}$. Resolving whether Earth's oceans follow basin-opening supercontinent resonances (${\sim}2\text{ cm yr}^{-1}$) or global spin-controlled post-resonance decay (${\sim}0.8\text{ cm yr}^{-1}$) is therefore the single question that separates a $1\%$ threshold near $1.6\text{ Gyr}$ from one near $2.0\text{ Gyr}$.
+
+\subsection{Controlling Uncertainties and Hypothesis Verdicts (H1 and H2)} \label{sec:res_tornado}
+
+Table~\ref{tab:tornado} and Figure~\ref{fig:tornado} report the one-at-a-time tornado sensitivity decomposition around the central setup ($T_{1,\text{cen}} = 795\text{ Myr}$, $T_{2,\text{cen}} = 1{,}580\text{ Myr}$).
+
+\begin{deluxetable*}{llrrrrr}
+\tabletypesize{\footnotesize}
+\tablewidth{0pt}
+\tablecaption{One-at-a-Time Tornado Sensitivity Ranking Around Central Physical Setup (S4 $f=0.60$, Bahcall Sun, $K=3.08$) \label{tab:tornado}}
+\tablehead{
+\colhead{Parameter / Modelling Choice} & \colhead{Category} & \colhead{$T_1$ Range} & \colhead{$T_1$ Swing} & \colhead{$T_2$ Range} & \colhead{$T_2$ Swing} & \colhead{Share of Rec.} \\
+\colhead{} & \colhead{} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{$T_2$ Swing}
+}
+\startdata
+Future recession history (S2--S4) & Physical input & $739$--$1{,}078$ & $339$ & $1{,}512$--$2{,}052$ & $540$ & $100\%$ \\
+Solar evolution model (BP2000, MIST $\times 3$) & Physical input & $751$--$813$ & $62$ & $1{,}481$--$1{,}625$ & $144$ & $27\%$ \\
+Lunar eccentricity pumping $K$ ($2.38$--$3.79$) & Physical input & $768$--$826$ & $58$ & $1{,}525$--$1{,}642$ & $117$ & $22\%$ \\
+Present recession $\dot{a}_0 \pm 1\text{ mm yr}^{-1}$ (climate) & Physical input & $787$--$804$ & $17$ & $1{,}566$--$1{,}594$ & $28$ & $5\%$ \\
+Three-body cross-term $\delta$ ($0.35$--$0.55$) & Fit uncertainty & $795$--$795$ & $0$ & $1{,}579$--$1{,}581$ & $2$ & $0.4\%$ \\
+Recession including S1 upper bound & Bound & $626$--$1{,}078$ & $452$ & $1{,}303$--$2{,}052$ & $749$ & ($139\%$) \\
+Lunar eccentricity widest (E0 to E2+) & Extreme bound & $745$--$912$ & $167$ & $1{,}482$--$1{,}842$ & $361$ & ($67\%$) \\
+Threshold definition ($95\%/5\%$ to $99.9\%/0.1\%$) & Convention & $765$--$849$ & $83$ & $1{,}432$--$1{,}749$ & $317$ & ($59\%$) \\
+\enddata
+\end{deluxetable*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{results/m6_tornado.png}
+\caption{Tornado sensitivity ranking for (left) intermittency onset $T_1$ (central $795\text{ Myr}$) and (right) the $1\%$ threshold $T_2$ (central $1{,}580\text{ Myr}$). Solid blue bars show genuine physical input uncertainties within the pre-specified plausible domain; gray hatched bars show bounding scenarios (including S1 and E0--E2+) and threshold-definition conventions for scale. \label{fig:tornado}}
+\end{figure*}
+
+These results yield clear verdicts on Hypotheses H1 and H2:
+\begin{enumerate}
+    \item \textbf{Verdict on H1 (Survives):} Within the physically plausible input domain, future ocean-tide recession swings $T_2$ by $540\text{ Myr}$ ($1{,}512$--$2{,}052\text{ Myr}$) and $T_1$ by $339\text{ Myr}$ ($739$--$1{,}078\text{ Myr}$). Under realistic slow recession, stellar-model selection rises from a $42\text{ Myr}$ effect at constant $\dot{a}_0$ (M2) to second place at $144\text{ Myr}$ in $T_2$ ($27\%$ of the recession swing) and $62\text{ Myr}$ in $T_1$ ($18\%$), because slower lunar retreat gives main-sequence solar expansion nearly twice as long to act. Lunar eccentricity pumping $K$ ranks third ($117\text{ Myr}$, $22\%$), followed by $\dot{a}_0 \pm 1\text{ mm yr}^{-1}$ ($28\text{ Myr}$, $5\%$). Because no secondary input reaches the $50\%$ refutation threshold ($270\text{ Myr}$ for $T_2$, $170\text{ Myr}$ for $T_1$), H1 survives. (As Table~\ref{tab:tornado} notes, H1's survival relies on retaining measured solid-Moon tidal damping: allowing the unphysical E0--E2+ extreme range would swing $T_2$ by $361\text{ Myr}$, or $67\%$ of the S2--S4 recession swing.)
+    \item \textbf{Verdict on H2 (Survives):} Setting $\dot{a}_0 = 0$ disables Earth-tide eccentricity pumping while leaving solid-Moon damping active, which shrinks $e_M$ and lowers $T_2$ to $2{,}620\text{ Myr}$ (Bahcall Sun, E2/E2$-$); hence, fixed lunar eccentricity (E0) provides the most generous upper bound, and $\partial T_2 / \partial \dot{a} < 0$ holds strictly across all tidal scenarios. Across the four solar tracks, the generous zero-recession $T_2$ limit at $99\%/1\%$ is $2{,}957\text{ Myr}$ (Bahcall BP2000), $2{,}601\text{ Myr}$ (MIST same age), $2{,}836\text{ Myr}$ (MIST same radius), and $3{,}020\text{ Myr}$ (MIST same luminosity)---and at most $3{,}251\text{ Myr}$ even at the $0.1\%$ Rice tail. Every track lies well below the $3.5\text{ Gyr}$ refutation threshold.
+\end{enumerate}
+
+\subsection{Sensitivity to Future Ocean Loss (Hypothesis H3)} \label{sec:res_h3}
+
+Because $T_2$ ($1.48$--$2.08\text{ Gyr}$) overlaps the $1.1$--$2.2\text{ Gyr}$ window in which brightening solar insolation is projected to evaporate or photodissociate Earth's oceans, Table~\ref{tab:h3} and Figure~\ref{fig:h3} quantify the impact of collapsing tidal dissipation to solid-Earth body friction ($f_{\text{solid}} = 0.05$) at epoch $t_{\text{ocean}}$.
+
+\begin{deluxetable*}{lrrrrrrrr}
+\tabletypesize{\footnotesize}
+\tablewidth{0pt}
+\tablecaption{Delay in $T_2$ ($\Delta T_2$, Myr) as a Function of Ocean-Loss Epoch $t_{\text{ocean}}$ ($99\%/1\%$, Scenario E2, Bahcall Sun) \label{tab:h3}}
+\tablehead{
+\colhead{Scenario} & \colhead{$T_2$, Kept} & \colhead{$1.1\text{ Gyr}$} & \colhead{$1.3\text{ Gyr}$} & \colhead{$1.5\text{ Gyr}$} & \colhead{$1.7\text{ Gyr}$} & \colhead{$2.0\text{ Gyr}$} & \colhead{$2.2\text{ Gyr}$} & \colhead{Latest $t_{\text{ocean}}$} \\
+\colhead{} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{(Myr)} & \colhead{($\Delta T_2 \ge 50\text{ Myr}$)}
+}
+\startdata
+S1 (bound) & $1{,}383$ & $+176$ & $+50$ & $+0$ & $+0$ & $+0$ & $+0$ & $1.30\text{ Gyr}$ \\
+S2: Pangaea Ultima & $1{,}603$ & $+221$ & $+130$ & $+43$ & $+0$ & $+0$ & $+0$ & $1.48\text{ Gyr}$ \\
+S2: Novopangaea & $1{,}652$ & $+249$ & $+159$ & $+67$ & $+0$ & $+0$ & $+0$ & $1.54\text{ Gyr}$ \\
+S2: Aurica & $1{,}634$ & $+239$ & $+148$ & $+58$ & $+0$ & $+0$ & $+0$ & $1.52\text{ Gyr}$ \\
+S2: Amasia & $1{,}631$ & $+237$ & $+146$ & $+56$ & $+0$ & $+0$ & $+0$ & $1.51\text{ Gyr}$ \\
+S3: \citet{tyler2021} & $2{,}083$ & $+171$ & $+140$ & $+109$ & $+75$ & $+17$ & $+0$ & $1.83\text{ Gyr}$ \\
+S4-low ($f = 0.43$) & $1{,}807$ & $+234$ & $+166$ & $+99$ & $+35$ & $+0$ & $+0$ & $1.65\text{ Gyr}$ \\
+S4 central ($f = 0.60$) & $1{,}642$ & $+244$ & $+153$ & $+62$ & $+0$ & $+0$ & $+0$ & $1.53\text{ Gyr}$ \\
+S4-high ($f = 0.68$) & $1{,}579$ & $+239$ & $+135$ & $+37$ & $+0$ & $+0$ & $+0$ & $1.47\text{ Gyr}$ \\
+\enddata
+\end{deluxetable*}
+
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{results/h3_ocean_loss.png}
+\caption{Effect of future ocean loss ($f \to f_{\text{solid}} = 0.05$) on when geometric feasibility falls to $1\%$. (Left) Delay $\Delta T_2$ relative to the oceans-kept baseline as a function of ocean-loss time $t_{\text{ocean}}$ across S1 (blue), S2 (four curves, orange), S4 (three curves, gold), and S3 (green); gray shading marks the expected $1.1$--$2.2\text{ Gyr}$ climate-model window and the horizontal dashed line marks the $50\text{ Myr}$ threshold. (Right) Cumulative distribution of $T_2$ across the $4{,}000$-sample Monte Carlo ensemble (headline weights) with oceans kept (gray dashed curve) versus $t_{\text{ocean}} \sim \mathcal{U}(1.1, 2.2)\text{ Gyr}$ (blue solid curve). \label{fig:h3}}
+\end{figure*}
+
+Hypothesis H3 \textbf{survives} all three pre-specified criteria:
+\begin{enumerate}
+    \item In central scenario S4 ($f = 0.60$, E2), the latest ocean-loss date yielding $\Delta T_2 \ge 50\text{ Myr}$ is $1.53\text{ Gyr}$ (inside $1.25$--$1.75\text{ Gyr}$). Across all scenarios, ocean loss must precede that scenario's unperturbed $T_2$ by $84$--$254\text{ Myr}$ to produce a $50\text{ Myr}$ delay; the maximum delay for $t_{\text{ocean}} \ge 1.1\text{ Gyr}$ is $+249\text{ Myr}$ (S2 Novopangaea).
+    \item Because every realization reaches $T_1 \le 1{,}101\text{ Myr}$ (95th percentile), ocean loss within $1.1$--$2.2\text{ Gyr}$ shifts $T_1$ by $0\text{ Myr}$ everywhere.
+    \item In the coupled Monte Carlo ($t_{\text{ocean}} \sim \mathcal{U}[1.1, 2.2]\text{ Gyr}$), oceans vanish prior to $T_2$ in $58\%$ of weighted realizations, shifting median $T_2$ by $+78\text{ Myr}$ (from $1{,}664$ to $1{,}742\text{ Myr}$; $5\%$--$95\%$: $1{,}487$--$2{,}209\text{ Myr}$; maximum $2{,}312\text{ Myr}$, safely below the H2 bound of $2{,}957\text{ Myr}$).
+\end{enumerate}
+
+\section{Discussion} \label{sec:discussion}
+
+\subsection{Why Prior Estimates Disagreed and What Controls the Forecast} \label{sec:disc_why}
+
+Our synthesis resolves the longstanding $246$--$1{,}210\text{ Myr}$ scatter in public eclipse-extinction dates into two structural causes. First, total solar eclipses do not end abruptly: chaotic Milankovitch oscillations in Earth's eccentricity create an intermittent flickering epoch $T_2 - T_1 \approx 825\text{ Myr}$ (difference of the medians) that is nearly equal in duration to the time to the $99\%$ threshold ($T_1 = 840\text{ Myr}$; $\mathcal{F} \approx 0.98$). Second, the two largest physical corrections omitted in \citet{meeus2002}'s classic calculation push in opposite directions, and both are large: at constant modern recession, main-sequence solar expansion brings $T_2$ $1{,}134\text{ Myr}$ earlier (E2), whereas sub-modern ocean-tide dissipation puts $T_2$ $370$--$870\text{ Myr}$ later than constant modern recession (S2--S4). Without solar growth, totality in these physical histories would outlast the $3.4\text{ Gyr}$ span of the solar-model table, so solar growth drives the crossing of the $1\%$ threshold once the tides weaken (\texttt{paper\_numbers.md}). Consequently, both $T_1$ ($730$--$1{,}101\text{ Myr}$) and $T_2$ ($1{,}477$--$2{,}083\text{ Myr}$) occur \textit{later} than constant-rate models that include solar growth ($482$ and $934\text{ Myr}$ in M3), and $T_2$ occurs $270$--$870\text{ Myr}$ later even than Meeus's static-Sun $1{,}210\text{ Myr}$ figure.
+
+\subsection{Dynamical and Physical Caveats} \label{sec:disc_caveats}
+
+Rigorous self-critique requires bounding simplifying assumptions in Models M0--M6 that were not varied in the headline Monte Carlo:
+\begin{enumerate}
+    \item \textit{Coupling between Earth's eccentricity $e_\oplus$ and lunar aphelion perigee $q_{\text{aph}}$:} Model M4 calibrates $q_0 = 357{,}345\text{ km}$ at present-day $e_{\oplus,0} \approx 0.0167$ and treats $q(t)/a(t)$ in equation~(\ref{eq:qshape}) as independent of $e_\oplus$. Physically, however, aphelion perigee ($357{,}345\text{ km}$) exceeds extreme perihelion perigee ($356{,}371\text{ km}$) precisely because solar tidal forcing of lunar evection and variation scales as $r_\odot^{-3} = [\text{au}(1 \pm e_\oplus)]^{-3}$. At $T_2$, when totality requires $e_\oplus \approx 0.066$, Earth at aphelion is $4.8\%$ farther from the Sun than today, weakening solar stretching of the lunar orbit by ${\sim}13\%$. To quantify this unmodeled coupling, we executed supplementary $200$-year three-body integrations (\texttt{m4\_earth\_e\_runs.py}) holding the lunar mean eccentricity fixed across $e_\oplus \in \{0.001, 0.0167, 0.058, 0.066\}$. $q_{\text{aph}}/a_n$ increases linearly at $\partial(q_{\text{aph}}/a_n)/\partial e_\oplus = +0.041$: $q_{\text{aph}}$ is ${\sim}210\text{ km}$ closer near $e_\oplus \approx 0.0034$ ($T_1$) and ${\sim}780\text{ km}$ farther near $e_\oplus \approx 0.066$ ($T_2$). Propagating this shift into our central setup (S4, E2; option \texttt{perigee\_earth\_e\_coeff}) moves $T_1$ by $+8\text{ Myr}$ ($826 \to 833\text{ Myr}$) and $T_2$ by $-32\text{ Myr}$ ($1{,}642 \to 1{,}611\text{ Myr}$, $-1.9\%$). This systematic $-32\text{ Myr}$ offset is an order of magnitude smaller than the $540\text{ Myr}$ tidal-recession spread and alters no hypothesis verdict, though future coupled ephemerides should include it explicitly.
+    \item \textit{Tectonic simulation horizon and spin--resonance feedback in S2 and S4:} \citet{davies2020}'s supercontinent simulations end at $200$--$250\text{ Myr}$---only ${\sim}15\%$ of the way to $T_2$---after which S2 reverts to S4's geological distribution $f \in [0.43, 0.68]$. This shared tail explains why the M6 medians of S2 ($1{,}591\text{ Myr}$) and S4 ($1{,}609\text{ Myr}$) agree so closely; their agreement should not be over-interpreted as two fully independent $1.6\text{ Gyr}$ forecasts. Moreover, equation~(\ref{eq:dadt}) scales $da/dt$ via $(a/a_0)^{-11/2}$ at fixed $f(t)$, omitting the shift in ocean normal-mode resonances caused by Earth's lengthening day (${\sim}24\text{ hr}$ today to ${\sim}28$--$31\text{ hr}$ at $T_2$). Because S3 \citep{tyler2021} explicitly models this spin-controlled resonance drift, combining S2/S4 with S3 brackets both tectonic-dominated and spin-dominated tidal regimes.
+    \item \textit{Dependence of H1 on solid-Moon tidal damping and threshold conventions:} While H1 holds robustly across the plausible range ($K \in [2.38, 3.79]$, $\lambda_M = 1$), lunar eccentricity damping depends on the Moon's deep interior temperature and viscoelastic rheology \citep{williams2015, williams2016}. If lunar damping vanished completely ($\lambda_M = 0$, E2+) or if $K$ fell to $1.05$ ($\dot{e}_M = 0$, E0), the lunar-eccentricity swing would widen to $361\text{ Myr}$ ($67\%$ of S2--S4). Likewise, choosing $95\%/5\%$ versus $99.9\%/0.1\%$ for $T_1/T_2$ shifts $T_2$ by $317\text{ Myr}$; this represents a definitional convention rather than physical uncertainty.
+    \item \textit{Chaotic tail instabilities and geometric possibility versus observed occurrence:} Above $e_\oplus \approx 0.06$, \citet{laskar2008}'s Rice fit has a slightly heavier tail than his secular simulations, making $T_2$ at $1\%$ mildly conservative (shifting from $1\%$ to $5\%$ lowers central $T_2$ by $148\text{ Myr}$). Conversely, in ${\sim}1\%$ of $5\text{ Gyr}$ integrations, secular resonance $g_1 = g_5$ excites Mercury's eccentricity beyond $0.6$, risking inner-planet destabilization mostly after ${\sim}3\text{ Gyr}$ \citep{laskar2008, laskar2009}. At $T_2$, totality remains geometrically possible for $1\%$ of the time under the modeled distribution of Earth's eccentricity. Estimating the date of the last actual total eclipse would also require modelling when new Moon occurs near a lunar node and the positions of Earth and the Moon in their orbits.
+    \item \textit{Minor neglected effects:} Switching $K$ from $3.79$ to the solid-Earth constant-$Q$ ratio $2.375$ after ocean loss in H3 alters $e_M$ by $< 2.4 \times 10^{-4}$ ($\Delta T_2 < 2\text{ Myr}$). Main-sequence solar mass loss via nuclear fusion and the solar wind ($\dot{M}_\odot/M_\odot \approx -7 \times 10^{-14}\text{ yr}^{-1}$) expands $1\text{ au}$ by ${\sim}0.014\%$ over $2\text{ Gyr}$ ($\Delta T_2 < +2\text{ Myr}$). Treating \citet{kiani2025}'s $+0.96\text{ mm yr}^{-1}$ post-1900 climate signal asymmetrically as a $-1\text{ mm yr}^{-1}$ subtraction from modern LLR (yielding a $37.3\text{ mm yr}^{-1}$ pre-industrial background) rather than symmetrically ($\pm 1\text{ mm yr}^{-1}$) shifts central $T_2$ by only $+14\text{ Myr}$. Earth's $4{,}671\text{ km}$ reflex motion around the Earth--Moon barycenter ($< 0.5\text{ Myr}$), secular lunar inclination drift ($-0.5\,\mu\text{as yr}^{-1}$; \citealt{williams2016}), and differential zenith atmospheric refraction ($0\arcsec$ at zenith) are all negligible.
+\end{enumerate}
+
+\subsection{Implications for Planetary Habitability and Deep-Time Tidal Modelling} \label{sec:disc_hab}
+
+The projected $T_2$ range of $1.48$--$2.08\text{ Gyr}$ overlaps the $1.1$--$2.2\text{ Gyr}$ window for the moist or runaway greenhouse transition \citep[cf.\ \citealt{gomezleal2018}]{leconte2013, wolf2015}. Ocean loss precedes $T_2$ in $58\%$ of coupled realizations. If the surface oceans are lost at $1.1\text{ Gyr}$, lunar recession slows sharply near $a \approx 406{,}000\text{ km}$ (S4) and solar expansion drives geometric feasibility down to $1\%$ at $1.8$--$2.3\text{ Gyr}$.
+
+\section{Conclusions} \label{sec:conclusions}
+
+By combining calibrated umbral geometry, two independent stellar-evolution codes, chaotic planetary eccentricity statistics, three-body lunar orbit integrations, and geologically constrained ocean-tide histories, we establish the first probabilistic constraints on the end of total solar eclipses on Earth:
+\begin{enumerate}
+    \item \textbf{Resolution of prior disagreements:} Reproducing prior estimates ($246$--$1{,}210\text{ Myr}$) from their stated inputs shows that their factor-of-five spread reflects conflation of early intermittency with the epoch when totality is rare, geocentric or mean-orbit approximations, extrapolated short-term lunar eccentricity polynomials, and opposing biases from neglected solar expansion versus constant modern recession.
+    \item \textbf{Geometric feasibility thresholds:} Defining $T_1$ and $T_2$ as the epochs when totality is geometrically possible $99\%$ and $1\%$ of the time over secular cycles, the model reaches the upper threshold at $T_1 = 840^{+238}_{-73}\text{ Myr}$ ($5\%$--$95\%$: $730$--$1{,}101\text{ Myr}$) and the lower threshold at $T_2 = 1{,}664^{+378}_{-128}\text{ Myr}$ ($5\%$--$95\%$: $1{,}477$--$2{,}083\text{ Myr}$), with a flickering duration $T_2 - T_1$ nearly equal to $T_1$ ($\mathcal{F} = 0.90$--$1.09$).
+    \item \textbf{Controlling physical uncertainty (H1) and solar-only upper bound on $T_2$ (H2):} Future ocean-tide dissipation dominates the forecast variance, swinging $T_2$ by $540\text{ Myr}$ ($1{,}591\text{ Myr}$ median for tectonic supercontinents versus $2{,}037\text{ Myr}$ for spin-controlled ocean-resonance decay), compared with $144\text{ Myr}$ from solar-model choice and $117\text{ Myr}$ from lunar tidal eccentricity pumping. Even if lunar recession ceased entirely today, solar expansion lowers geometric feasibility to $1\%$ within $2{,}601$--$3{,}020\text{ Myr}$ ($< 3{,}251\text{ Myr}$ at the $0.1\%$ tail).
+    \item \textbf{Coupling to ocean loss (H3):} Evaporating Earth's oceans within $1.1$--$2.2\text{ Gyr}$ leaves $T_1$ unchanged ($< 1.1\text{ Gyr}$) and delays $T_2$ by $\ge 50\text{ Myr}$ only if oceans vanish before $1.47$--$1.83\text{ Gyr}$ ($1.53\text{ Gyr}$ in central S4), shifting the ensemble median $T_2$ to $1{,}742\text{ Myr}$ ($5\%$--$95\%$: $1{,}487$--$2{,}209\text{ Myr}$).
+\end{enumerate}
+
+Three specific avenues remain for future work: (i) coupled three-dimensional ocean-tide and plate-tectonic simulations extending beyond $250\text{ Myr}$ that evolve Earth's rotation rate $\Omega_\oplus(t)$, ocean stratification, and the eccentricity-pumping $\text{N}_2$ constituent simultaneously; (ii) long-term viscoelastic models of solid-Moon tidal and core--mantle boundary dissipation; and (iii) secularly evolving four-body Sun--Earth--Moon--planet integrations incorporating the $e_\oplus$-dependence of aphelion perigee and nodal eclipse-occurrence statistics.
+
+\section*{Acknowledgments}
+
+This work was completed for the PHYS1002 AI-Assisted Research Essay at The Hong Kong University of Science and Technology. This research made use of the MIST stellar evolutionary tracks, NASA's Astrophysics Data System Bibliographic Services, and Crossref metadata services.
+
+\section*{Data Availability and AI Disclosure}
+
+{\sloppy
+All model source code (\path{eclipse_model.py}, \path{run_m0_m2.py}--\path{run_m7.py}, \path{run_h3.py}, \path{m4_orbit_runs.py}, \path{eclipse_share_check.py}, \path{check_constants.py}, \path{make_paper_figures.py}), automated validation tests (\path{test_eclipse_model.py}), digitized literature trajectories (\path{data/davies2020_fig3.csv}, \path{data/tyler2021_fig6b.csv}), three-body integration outputs (\path{data/m4_orbit_runs.csv}, \path{data/eclipse_share_newmoons.csv}), and extracted MIST solar tracks (\path{data/mist_sun_track.csv}) are included in the supplementary archive submitted with this paper (code in \path{code/}, data in \path{data/}, outputs in \path{results/}; its \path{README.md} explains how to rerun them). Original supercontinent tidal simulation data from \citet{davies2020} are archived on OSF (\doi{10.17605/OSF.IO/8NEQ4}).
+\par}
+
+In accordance with the American Astronomical Society Policy on the Use of Artificial Intelligence and Large Language Models in Manuscript Preparation (2026 September), the author discloses the following AI assistance: Claude Code (Anthropic; models Claude Fable 5.2 and Claude Opus 5.5) was used for exploratory topic scoping, literature discovery alongside Crossref verification, Python simulation and test-suite implementation, figure digitization and generation, audits of the source PDFs, mathematical derivations, uncertainty conventions, and code assumptions, supplementary three-body sensitivity checks, and drafting and editing the manuscript in \texttt{AASTeX}. All scientific decisions, hypothesis specifications, verification checks, and final claims remain the sole responsibility of the author.
+
+\software{NumPy \citep{harris2020}, SciPy \citep{virtanen2020}, Matplotlib \citep{hunter2007}, MESA/MIST \citep{paxton2011, choi2016, dotter2016}, pytest.}
+
+\begin{thebibliography}{}
+
+\bibitem[Bahcall et al.(2001)]{bahcall2001}
+Bahcall, J.~N., Pinsonneault, M.~H., \& Basu, S.\ 2001, ``Solar Models: Current Epoch and Time Dependences, Neutrinos, and Helioseismological Properties,'' \apj, 555, 990, \doi{10.1086/321493}
+
+\bibitem[Benningfield(2024)]{benningfield2024}
+Benningfield, D.\ 2024, ``The End of the Eclipse,'' \textit{Eos}, 105 (2024 March 26), \url{https://eos.org/features/the-end-of-the-eclipse}
+
+\bibitem[Berger \& Loutre(1991)]{berger1991}
+Berger, A., \& Loutre, M.~F.\ 1991, ``Insolation Values for the Climate of the Last 10 Million Years,'' \textit{Quat.\ Sci.\ Rev.}, 10, 297, \doi{10.1016/0277-3791(91)90033-Q}
+
+\bibitem[Bills \& Ray(1999)]{bills1999}
+Bills, B.~G., \& Ray, R.~D.\ 1999, ``Lunar Orbital Evolution: A Synthesis of Recent Results,'' \grl, 26, 3045, \doi{10.1029/1999GL008348}
+
+\bibitem[Brown \& Christensen-Dalsgaard(1998)]{brown1998}
+Brown, T.~M., \& Christensen-Dalsgaard, J.\ 1998, ``Accurate Determination of the Solar Photospheric Radius,'' \apjl, 500, L195, \doi{10.1086/311416}
+
+\bibitem[Choi et al.(2016)]{choi2016}
+Choi, J., Dotter, A., Conroy, C., et al.\ 2016, ``MESA Isochrones and Stellar Tracks (MIST). I. Solar-scaled Models,'' \apj, 823, 102, \doi{10.3847/0004-637X/823/2/102}
+
+\bibitem[Connelly et al.(2012)]{connelly2012}
+Connelly, J.~N., Bizzarro, M., Krot, A.~N., et al.\ 2012, ``The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk,'' \textit{Science}, 338, 651, \doi{10.1126/science.1226919}
+
+\bibitem[Daher et al.(2021)]{daher2021}
+Daher, H., Arbic, B.~K., Williams, J.~G., et al.\ 2021, ``Long-Term Earth--Moon Evolution With High-Level Orbit and Ocean Tide Models,'' \textit{JGR Planets}, 126, e2021JE006875, \doi{10.1029/2021JE006875}
+
+\bibitem[Darwin(1880)]{darwin1880}
+Darwin, G.~H.\ 1880, ``On the Secular Changes in the Elements of the Orbit of a Satellite Revolving about a Tidally Distorted Planet,'' \textit{Phil.\ Trans.\ R.\ Soc.\ Lond.}, 171, 713, \doi{10.1098/rstl.1880.0020}
+
+\bibitem[Davies et al.(2020)]{davies2020}
+Davies, H.~S., Green, J.~A.~M., \& Duarte, J.~C.\ 2020, ``Back to the Future II: Tidal Evolution of Four Supercontinent Scenarios,'' \textit{Earth Syst.\ Dynam.}, 11, 291, \doi{10.5194/esd-11-291-2020}
+
+\bibitem[Dickey et al.(1994)]{dickey1994}
+Dickey, J.~O., Bender, P.~L., Faller, J.~E., et al.\ 1994, ``Lunar Laser Ranging: A Continuing Legacy of the Apollo Program,'' \textit{Science}, 265, 482, \doi{10.1126/science.265.5171.482}
+
+\bibitem[Dotter(2016)]{dotter2016}
+Dotter, A.\ 2016, ``MESA Isochrones and Stellar Tracks (MIST) 0: Methods for the Construction of Stellar Isochrones,'' \apjs, 222, 8, \doi{10.3847/0067-0049/222/1/8}
+
+\bibitem[Emilio et al.(2012)]{emilio2012}
+Emilio, M., Kuhn, J.~R., Bush, R.~I., \& Scholl, I.~F.\ 2012, ``Measuring the Solar Radius from Space during the 2003 and 2006 Mercury Transits,'' \apj, 750, 135, \doi{10.1088/0004-637X/750/2/135}
+
+\bibitem[Espenak \& Meeus(2006)]{espenak2006}
+Espenak, F., \& Meeus, J.\ 2006, \textit{Five Millennium Canon of Solar Eclipses: $-1999$ to $+3000$ ($2000\text{ BCE}$ to $3000\text{ CE}$)}, NASA/TP-2006-214141 (Greenbelt, MD: NASA GSFC)
+
+\bibitem[Eulenfeld \& Heubeck(2023)]{eulenfeld2023}
+Eulenfeld, T., \& Heubeck, C.\ 2023, ``Constraints on Moon's Orbit 3.2 Billion Years Ago From Tidal Bundle Data,'' \textit{JGR Planets}, 128, e2022JE007466, \doi{10.1029/2022JE007466}
+
+\bibitem[Fan et al.(2026)]{fan2026}
+Fan, Q., Zheng, D., Sun, F., Li, Y., \& Li, T.\ 2026, ``Cyclostratigraphy of Paleoproterozoic Sedimentary Records and Reconstruction of Earth--Moon System Parameters,'' \textit{Symmetry}, 18, 778, \doi{10.3390/sym18050778}
+
+\bibitem[Farhat et al.(2022)]{farhat2022}
+Farhat, M., Auclair-Desrotour, P., Bou\'e, G., \& Laskar, J.\ 2022, ``The Resonant Tidal Evolution of the Earth--Moon Distance,'' \aap, 665, L1, \doi{10.1051/0004-6361/202243445}
+
+\bibitem[Fienberg(2006)]{fienberg2006}
+Fienberg, R.~T.\ 2006, ``When Will the Last Total Solar Eclipse Occur?,'' \textit{Sky \& Telescope} (2006 July 24), \url{https://skyandtelescope.org/astronomy-resources/astronomy-questions-answers/when-will-the-last-total-solar-eclipse-occur/}
+
+\bibitem[Goldreich(1963)]{goldreich1963}
+Goldreich, P.\ 1963, ``On the Eccentricity of Satellite Orbits in the Solar System,'' \mnras, 126, 257, \doi{10.1093/mnras/126.3.257}
+
+\bibitem[Goldreich \& Sari(2009)]{goldreich2009}
+Goldreich, P., \& Sari, R.\ 2009, ``Tidal Evolution of Rubble Piles,'' \apj, 691, 54, \doi{10.1088/0004-637X/691/1/54}
+
+\bibitem[G\'omez-Leal et al.(2018)]{gomezleal2018}
+G\'omez-Leal, I., Kaltenegger, L., Lucarini, V., \& Lunkeit, F.\ 2018, ``Climate Sensitivity to Carbon Dioxide and the Moist Greenhouse Threshold of Earth-like Planets under an Increasing Solar Forcing,'' \apj, 869, 129, \doi{10.3847/1538-4357/aaea5f}
+
+\bibitem[Gonzalez(1999)]{gonzalez1999}
+Gonzalez, G.\ 1999, ``Wonderful Eclipses,'' \textit{Astron.\ Geophys.}, 40, 3.18, \doi{10.1093/astrog/40.3.3.18}
+
+\bibitem[Gough(1981)]{gough1981}
+Gough, D.~O.\ 1981, ``Solar Interior Structure and Luminosity Variations,'' \solphys, 74, 21, \doi{10.1007/BF00151270}
+
+\bibitem[Green et al.(2017)]{green2017}
+Green, J.~A.~M., Huber, M., Waltham, D., Buzan, J., \& Wells, M.\ 2017, ``Explicitly Modelled Deep-Time Tidal Dissipation and Its Implication for Lunar History,'' \textit{Earth Planet.\ Sci.\ Lett.}, 461, 46, \doi{10.1016/j.epsl.2016.12.038}
+
+\bibitem[Green et al.(2018)]{green2018}
+Green, J.~A.~M., Molloy, J.~L., Davies, H.~S., \& Duarte, J.~C.\ 2018, ``Is There a Tectonically Driven Supertidal Cycle?,'' \grl, 45, 3568, \doi{10.1002/2017GL076695}
+
+\bibitem[Haberreiter et al.(2008)]{haberreiter2008}
+Haberreiter, M., Schmutz, W., \& Kosovichev, A.~G.\ 2008, ``Solving the Discrepancy between the Seismic and Photospheric Solar Radius,'' \apjl, 675, L53, \doi{10.1086/529492}
+
+\bibitem[Harris et al.(2020)]{harris2020}
+Harris, C.~R., Millman, K.~J., van der Walt, S.~J., et al.\ 2020, ``Array Programming with NumPy,'' \nat, 585, 357, \doi{10.1038/s41586-020-2649-2}
+
+\bibitem[Hoang et al.(2021)]{hoang2021}
+Hoang, N.~H., Mogavero, F., \& Laskar, J.\ 2021, ``Chaotic Diffusion of the Fundamental Frequencies in the Solar System,'' \aap, 654, A156, \doi{10.1051/0004-6361/202140989}
+
+\bibitem[Holmes(undated)]{holmes_undated}
+Holmes, S.\ undated, ``The Extinction of Total Solar Eclipses,'' \url{https://www.drivehq.com/web/FreeHostSpace/steveholmes/dwrntm/recess/tides4a.htm}
+
+\bibitem[Hunter(2007)]{hunter2007}
+Hunter, J.~D.\ 2007, ``Matplotlib: A 2D Graphics Environment,'' \textit{Comput.\ Sci.\ Eng.}, 9, 90, \doi{10.1109/MCSE.2007.55}
+
+\bibitem[Kiani Shahvandi(2025)]{kiani2025}
+Kiani Shahvandi, M.\ 2025, ``Detection of a Climate-Induced Increase in the Lunar Recession Rate,'' \aap, 700, L18, \doi{10.1051/0004-6361/202555498}
+
+\bibitem[Kiani Shahvandi(2026)]{kiani2026}
+Kiani Shahvandi, M.\ 2026, ``A Method for Quantifying Paleoenvironmental Impacts on Lunar Recession and the Moon's Age,'' \apj, 997, 248, \doi{10.3847/1538-4357/ae274f}
+
+\bibitem[Lantink et al.(2022)]{lantink2022}
+Lantink, M.~L., Davies, J.~H.~F.~L., Ovtcharova, M., \& Hilgen, F.~J.\ 2022, ``Milankovitch Cycles in Banded Iron Formations Constrain the Earth--Moon System 2.46 Billion Years Ago,'' \textit{PNAS}, 119, e2117146119, \doi{10.1073/pnas.2117146119}
+
+\bibitem[Laskar(2008)]{laskar2008}
+Laskar, J.\ 2008, ``Chaotic Diffusion in the Solar System,'' \icarus, 196, 1, \doi{10.1016/j.icarus.2008.02.017}
+
+\bibitem[Laskar et al.(2011)]{laskar2011}
+Laskar, J., Fienga, A., Gastineau, M., \& Manche, H.\ 2011, ``La2010: A New Orbital Solution for the Long-Term Motion of the Earth,'' \aap, 532, A89, \doi{10.1051/0004-6361/201116836}
+
+\bibitem[Laskar \& Gastineau(2009)]{laskar2009}
+Laskar, J., \& Gastineau, M.\ 2009, ``Existence of Collisional Trajectories of Mercury, Mars and Venus with the Earth,'' \nat, 459, 817, \doi{10.1038/nature08096}
+
+\bibitem[Laskar et al.(2004)]{laskar2004}
+Laskar, J., Robutel, P., Joutel, F., et al.\ 2004, ``A Long-Term Numerical Solution for the Insolation Quantities of the Earth,'' \aap, 428, 261, \doi{10.1051/0004-6361:20041335}
+
+\bibitem[Leconte et al.(2013)]{leconte2013}
+Leconte, J., Forget, F., Charnay, B., Wordsworth, R., \& Pottier, A.\ 2013, ``Increased Insolation Threshold for Runaway Greenhouse Processes on Earth-like Planets,'' \nat, 504, 268, \doi{10.1038/nature12827}
+
+\bibitem[MacDonald(1964)]{macdonald1964}
+MacDonald, G.~J.~F.\ 1964, ``Tidal Friction,'' \textit{Rev.\ Geophys.}, 2, 467, \doi{10.1029/RG002i003p00467}
+
+\bibitem[Meeus(2002)]{meeus2002}
+Meeus, J.\ 2002, \textit{More Mathematical Astronomy Morsels} (Richmond, VA: Willmann-Bell), Chap.\ 20
+
+\bibitem[Meeus(2003)]{meeus2003}
+Meeus, J.\ 2003, ``The Maximum Possible Duration of a Total Solar Eclipse,'' \textit{J.\ Br.\ Astron.\ Assoc.}, 113, 343
+
+\bibitem[Meyers \& Malinverno(2018)]{meyers2018}
+Meyers, S.~R., \& Malinverno, A.\ 2018, ``Proterozoic Milankovitch Cycles and the History of the Solar System,'' \textit{PNAS}, 115, 6363, \doi{10.1073/pnas.1717689115}
+
+\bibitem[Murray \& Dermott(1999)]{murray1999}
+Murray, C.~D., \& Dermott, S.~F.\ 1999, \textit{Solar System Dynamics} (Cambridge: Cambridge Univ.\ Press), \doi{10.1017/CBO9781139174817}
+
+\bibitem[Odenwald(2024)]{odenwald2024}
+Odenwald, S.\ 2024, ``The Last Total Solar Eclipse\dots Ever --- Updated,'' \textit{Astronomy Cafe} (2024 February 28), \url{https://sten.astronomycafe.net/lasttotaleclipseupdate/}
+
+\bibitem[Paxton et al.(2011)]{paxton2011}
+Paxton, B., Bildsten, L., Dotter, A., et al.\ 2011, ``Modules for Experiments in Stellar Astrophysics (MESA),'' \apjs, 192, 3, \doi{10.1088/0067-0049/192/1/3}
+
+\bibitem[Popinchalk(2024)]{popinchalk2024}
+Popinchalk, M.\ 2024, ``Species Syzygy: Which Animal Has Seen the Most Total Solar Eclipses?,'' arXiv:2403.20175
+
+\bibitem[Pr\v{s}a et al.(2016)]{prsa2016}
+Pr\v{s}a, A., Harmanec, P., Torres, G., et al.\ 2016, ``Nominal Values for Selected Solar and Planetary Quantities: IAU 2015 Resolution B3,'' \aj, 152, 41, \doi{10.3847/0004-6256/152/2/41}
+
+\bibitem[Ray et al.(2001)]{ray2001}
+Ray, R.~D., Eanes, R.~J., \& Lemoine, F.~G.\ 2001, ``Constraints on Energy Dissipation in the Earth's Body Tide from Satellite Tracking and Altimetry,'' \textit{Geophys.\ J.\ Int.}, 144, 471, \doi{10.1046/j.1365-246x.2001.00356.x}
+
+\bibitem[Rozelot \& Kosovichev(2026)]{rozelot2026}
+Rozelot, J.-P., \& Kosovichev, A.\ 2026, ``Sharper Than Ever: Do Modern Observations Pin Down the Solar Radius to Converge on New Standards?,'' arXiv:2605.23794
+
+\bibitem[Sackmann et al.(1993)]{sackmann1993}
+Sackmann, I.-J., Boothroyd, A.~I., \& Kraemer, K.~E.\ 1993, ``Our Sun. III. Present and Future,'' \apj, 418, 457, \doi{10.1086/173407}
+
+\bibitem[Schr\"oder \& Smith(2008)]{schroder2008}
+Schr\"oder, K.-P., \& Smith, R.~C.\ 2008, ``Distant Future of the Sun and Earth Revisited,'' \mnras, 386, 155, \doi{10.1111/j.1365-2966.2008.13022.x}
+
+\bibitem[Simon et al.(1994)]{simon1994}
+Simon, J.~L., Bretagnon, P., Chapront, J., et al.\ 1994, ``Numerical Expressions for Precession Formulae and Mean Elements for the Moon and the Planets,'' \aap, 282, 663
+
+\bibitem[Takata \& Gough(2024)]{takata2024}
+Takata, M., \& Gough, D.~O.\ 2024, ``The Acoustic Size of the Sun,'' \mnras, 527, 1283, \doi{10.1093/mnras/stad3206}
+
+\bibitem[Touma \& Wisdom(1994)]{touma1994}
+Touma, J., \& Wisdom, J.\ 1994, ``Evolution of the Earth--Moon System,'' \aj, 108, 1943, \doi{10.1086/117209}
+
+\bibitem[Tyler(2021)]{tyler2021}
+Tyler, R.~H.\ 2021, ``On the Tidal History and Future of the Earth--Moon Orbital System,'' \psj, 2, 70, \doi{10.3847/PSJ/abe53f}
+
+\bibitem[Virtanen et al.(2020)]{virtanen2020}
+Virtanen, P., Gommers, R., Oliphant, T.~E., et al.\ 2020, ``SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python,'' \textit{Nat.\ Methods}, 17, 261, \doi{10.1038/s41592-019-0686-2}
+
+\bibitem[Webb(1982)]{webb1982}
+Webb, D.~J.\ 1982, ``Tides and the Evolution of the Earth--Moon System,'' \textit{Geophys.\ J.\ Int.}, 70, 261, \doi{10.1111/j.1365-246X.1982.tb06404.x}
+
+\bibitem[Williams(2000)]{williams2000}
+Williams, G.~E.\ 2000, ``Geological Constraints on the Precambrian History of Earth's Rotation and the Moon's Orbit,'' \textit{Rev.\ Geophys.}, 38, 37, \doi{10.1029/1999RG900016}
+
+\bibitem[Williams \& Boggs(2015)]{williams2015}
+Williams, J.~G., \& Boggs, D.~H.\ 2015, ``Tides on the Moon: Theory and Determination of Dissipation,'' \textit{JGR Planets}, 120, 689, \doi{10.1002/2014JE004755}
+
+\bibitem[Williams \& Boggs(2016)]{williams2016}
+Williams, J.~G., \& Boggs, D.~H.\ 2016, ``Secular Tidal Changes in Lunar Orbit and Earth Rotation,'' \textit{Celest.\ Mech.\ Dyn.\ Astron.}, 126, 89, \doi{10.1007/s10569-016-9702-3}
+
+\bibitem[Wolf \& Toon(2015)]{wolf2015}
+Wolf, E.~T., \& Toon, O.~B.\ 2015, ``The Evolution of Habitable Climates under the Brightening Sun,'' \textit{JGR Atmospheres}, 120, 5775, \doi{10.1002/2015JD023302}
+
+\bibitem[Wu et al.(2024)]{wu2024}
+Wu, Y., Malinverno, A., Meyers, S.~R., \& Hinnov, L.~A.\ 2024, ``A 650-Myr History of Earth's Axial Precession Frequency and the Evolution of the Earth--Moon System Derived from Cyclostratigraphy,'' \textit{Sci.\ Adv.}, 10, eado2412, \doi{10.1126/sciadv.ado2412}
+
+\bibitem[Zhou et al.(2024)]{zhou2024}
+Zhou, M., Wu, H., Hinnov, L.~A., et al.\ 2024, ``Earth--Moon Dynamics from Cyclostratigraphy Reveals Possible Ocean Tide Resonance in the Mesoproterozoic Era,'' \textit{Sci.\ Adv.}, 10, eadn7674, \doi{10.1126/sciadv.adn7674}
+\par\vspace{0pt plus 1fill}  % last-page column balancing: put spare space below the final entry
+
+\end{thebibliography}
+
+\end{document}
